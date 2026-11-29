@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
+import PrivateBuyerLeads from './PrivateBuyerLeads';
 
 export default function AdminPanel() {
   const [admin, setAdmin] = useState(false);
@@ -300,7 +301,7 @@ export default function AdminPanel() {
       .reduce((sum, order) => sum + Number(order.quantity_kg || 0) * Number(order.agreed_price || 0), 0),
   })).filter((item) => item.quantity || item.value);
 
-  return <section className="admin-section" id="admin">
+  return <section className="admin-section" id="admin">\n    <PrivateBuyerLeads />
     <div className="admin-heading"><div><p className="eyebrow">PRIVATE MANAGEMENT</p><h2>MEA BOKO Admin Dashboard</h2><p>Review supplier applications, moderate coffee listings and follow buyer inquiries.</p></div><button className="button button-dark" onClick={loadDashboard}>Refresh dashboard ↻</button></div>
     {error && <div className="notice error-notice">{error}</div>}
     {notice && <div className="notice account-message">{notice}</div>}
