@@ -46,8 +46,8 @@ export default function App() {
     telegram.ready();
     telegram.expand();
     try {
-      telegram.setHeaderColor('#123b2a');
-      telegram.setBackgroundColor('#f7f5ef');
+      telegram.setHeaderColor('#071B49');
+      telegram.setBackgroundColor('#F2F5F8');
     } catch { /* Older Telegram clients may not support these display settings. */ }
     setIsTelegramApp(true);
   }, []);
