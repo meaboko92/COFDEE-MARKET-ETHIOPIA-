@@ -302,3 +302,17 @@ html,body,#root{width:100%;max-width:100%;overflow-x:hidden}
 .exporter-disclaimer{margin:22px 0 0;padding:14px 16px;border-left:3px solid #d7a94f;background:#fff;color:#6d796d;font-size:10px;line-height:1.7}
 @media(max-width:850px){.exporter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.exporter-summary{gap:4px;padding:14px 8px}.exporter-summary div{padding:0 7px}.exporter-summary strong{font-size:19px}.exporter-summary span{font-size:8px}.exporter-controls{grid-template-columns:1fr}.exporter-grid{grid-template-columns:1fr}.exporter-directory .section-head .button{margin-top:16px}}
+
+/* Private international buyer CRM - rendered only inside admin dashboard */
+.private-buyer-crm .admin-block-head{align-items:flex-start}
+.private-buyer-crm .admin-block-head small{display:block;color:#748174;font-size:10px;margin-top:5px}
+.private-buyer-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 24px;padding:18px;background:#f6f8f3;border:1px solid #e1e8dd;border-radius:6px}
+.private-buyer-form label{font-size:10px;font-weight:700;color:#526456}
+.private-buyer-form input,.private-buyer-form select,.private-buyer-form textarea,.private-buyer-list-head input,.private-buyer-crm .admin-actions select{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #dce4da;border-radius:4px;background:white;color:#203c2d;font:12px 'DM Sans',sans-serif}
+.private-buyer-form label:last-of-type{grid-column:1/-1}
+.private-buyer-form button{justify-self:start}
+.private-buyer-list-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 10px}
+.private-buyer-list-head h4{margin:0;color:#1b432d;font:600 20px 'Playfair Display',serif}
+.private-buyer-list-head input{max-width:280px;margin:0}
+.private-buyer-crm .admin-record-main a{color:#1c6543;font-size:11px}
+@media(max-width:600px){.private-buyer-form{grid-template-columns:1fr;padding:13px}.private-buyer-form label:last-of-type{grid-column:auto}.private-buyer-list-head{align-items:stretch;flex-direction:column}.private-buyer-list-head input{max-width:none}}
