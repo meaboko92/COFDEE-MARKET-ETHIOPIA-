@@ -7,6 +7,7 @@ import AdminPanel from './AdminPanel';
 import ExecutiveDashboard from './ExecutiveDashboard';
 import SupplierListingPanel from './SupplierListingPanel';
 import MarketAssistant from './MarketAssistant';
+import CoffeeShowroom from './CoffeeShowroom';
 
 const productLabels = {
   green_beans: 'Green coffee beans',
@@ -241,7 +242,7 @@ export default function App() {
       {isTelegramApp && <div className="announcement" role="status">TELEGRAM MINI APP · MEA BOKO MARKETPLACE</div>}
       <header className="topbar">
         <a className="brand" href="#home" aria-label="MEA BOKO home"><span className="brand-mark">MB</span><span><b>MEA BOKO</b><small>COFFEE ETHIOPIA</small></span></a>
-        <nav><a href="#about">About us</a><a href="#marketplace">Marketplace</a><a href="#origins">Origins</a><a href="#suppliers">For suppliers</a></nav>
+        <nav><a href="#about">About us</a><a href="#marketplace">Marketplace</a><a href="#showroom">Showroom</a><a href="#suppliers">For suppliers</a></nav>
         <a className="nav-cta" href="#suppliers">Join the market <span>↗</span></a>
       </header>
 
@@ -307,6 +308,8 @@ export default function App() {
         </div>
         <p className="featured-coffee-note">Actual availability, processing method, grade, quantity and price are shown on individual marketplace listings.</p>
       </section>
+
+      <CoffeeShowroom />
 
       <section className="marketplace section-wrap" id="marketplace">
         <div className="section-head">
