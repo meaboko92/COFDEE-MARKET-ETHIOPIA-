@@ -241,3 +241,38 @@ html,body,#root{width:100%;max-width:100%;overflow-x:hidden}
 .featured-coffee-copy a:hover{text-decoration:underline}
 .featured-coffee-note{margin:14px 0 0;color:#778277;font-size:11px;line-height:1.5}
 @media(max-width:760px){.featured-coffee-grid{grid-template-columns:1fr}.featured-coffee-card{min-height:300px}.featured-coffee{padding-top:42px;padding-bottom:48px}}
+
+
+/* MEA BOKO official brand palette integration */
+:root{
+  --green:#087A45;
+  --deep:#071B49;
+  --gold:#D9A928;
+  --muted:#68758a;
+  --line:#e0e6ee;
+}
+.announcement{background:#071B49;color:#D9A928}
+.topbar{border-bottom-color:#e0e6ee}
+.brand{color:#071B49}
+.brand-mark{background:#087A45;color:#D9A928;border:1px solid #D9A928}
+.brand small{color:#68758a}
+.topbar nav a:hover,.text-link:hover{color:#D9A928}
+.nav-cta{color:#071B49;border-color:#cbd5e1}
+.hero{background:#f2f5f8}
+.hero h1,.section-head h2,.supplier-copy h2{color:#071B49}
+.hero h1 em{color:#087A45}
+.hero-art{background:radial-gradient(ellipse at center,#e2efe7 0%,#b9d8c5 46%,#6fa98b 100%)}
+.coffee-stamp{background:#071B49;color:#D9A928;border-color:#D9A928}
+.market-strip{background:#071B49}
+.button-dark{background:#071B49;color:#fff}
+.button-gold{background:#D9A928;color:#071B49}
+.supplier-section,.admin-section{background:#071B49}
+.supplier-copy .eyebrow,.admin-heading .eyebrow{color:#D9A928}
+.footer-brand .brand-mark{background:#087A45;color:#D9A928}
+.origin-card h3,.product-info h3,.inquiry-modal h2{color:#071B49}
+.product-bottom strong{color:#071B49}
+.verified-badge{background:#e6f4ec;color:#087A45}
+@media(prefers-reduced-motion:no-preference){
+  .brand-mark,.button{transition:transform .18s ease,background-color .18s ease}
+  .brand-mark:hover{transform:translateY(-2px)}
+}
