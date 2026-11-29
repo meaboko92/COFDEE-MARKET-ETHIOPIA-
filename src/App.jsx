@@ -8,6 +8,7 @@ import ExecutiveDashboard from './ExecutiveDashboard';
 import SupplierListingPanel from './SupplierListingPanel';
 import MarketAssistant from './MarketAssistant';
 import CoffeeShowroom from './CoffeeShowroom';
+import ExporterDirectory from './ExporterDirectory';
 
 const productLabels = {
   green_beans: 'Green coffee beans',
@@ -308,6 +309,8 @@ export default function App() {
         </div>
         <p className="featured-coffee-note">Actual availability, processing method, grade, quantity and price are shown on individual marketplace listings.</p>
       </section>
+
+      <ExporterDirectory />
 
       <CoffeeShowroom />
 
