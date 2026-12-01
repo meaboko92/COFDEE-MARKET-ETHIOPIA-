@@ -75,9 +75,11 @@ export default function MarketAssistant() {
       }
       const { data, error } = await supabase.functions.invoke('mea-boko-ai', { body: { message: question, language } });
       if (error) throw error;
+      if (data?.error) throw new Error(data.error);
       setMessages((items) => [...items, { from: 'assistant', text: data?.answer || t.failed }]);
-    } catch (_error) {
-      setMessages((items) => [...items, { from: 'assistant', text: t.failed }]);
+    } catch (error) {
+      const detail = typeof error?.message === 'string' && error.message.length < 220 ? error.message : t.failed;
+      setMessages((items) => [...items, { from: 'assistant', text: detail }]);
     } finally {
       setBusy(false);
     }
@@ -98,7 +100,7 @@ export default function MarketAssistant() {
         </div>
         {messages.length === 0 && <div className="assistant-prompts">{t.prompts.map((prompt) => <button type="button" key={prompt} onClick={() => send(prompt)}>{prompt}</button>)}</div>}
         <form className="assistant-input" onSubmit={(event) => { event.preventDefault(); send(); }}>
-          <input value={draft} onChange={(event) => setDraft(event.target.value)} placeholder={t.placeholder} aria-label={t.placeholder}/>
+          <input value={draft} maxLength={1200} onChange={(event) => setDraft(event.target.value)} placeholder={t.placeholder} aria-label={t.placeholder}/>
           <button type="submit" disabled={busy}>{busy ? t.thinking : t.send}</button>
         </form>
         <p className="assistant-disclaimer">AI replies may be imperfect. Do not share passwords, payment details or private documents.</p>
