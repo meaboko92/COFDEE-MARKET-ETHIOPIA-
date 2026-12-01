@@ -316,3 +316,37 @@ html,body,#root{width:100%;max-width:100%;overflow-x:hidden}
 .private-buyer-list-head input{max-width:280px;margin:0}
 .private-buyer-crm .admin-record-main a{color:#1c6543;font-size:11px}
 @media(max-width:600px){.private-buyer-form{grid-template-columns:1fr;padding:13px}.private-buyer-form label:last-of-type{grid-column:auto}.private-buyer-list-head{align-items:stretch;flex-direction:column}.private-buyer-list-head input{max-width:none}}
+
+/* MEA BOKO polish pass: accessibility, responsive navigation and clear interactions */
+html{scroll-padding-top:96px}
+section[id]{scroll-margin-top:96px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);backdrop-filter:blur(12px)}
+.topbar nav a{transition:color .18s ease}
+.button,.nav-cta,.text-link{touch-action:manipulation}
+.button:focus-visible,.nav-cta:focus-visible,.text-link:focus-visible,.topbar a:focus-visible,
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid #D9A928;outline-offset:3px
+}
+.product-photo{display:block;width:100%;height:100%;min-height:145px;object-fit:cover}
+.product-visual:has(.product-photo){background:#e8eee8}
+.product-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.product-actions .button{min-height:40px}
+.exporter-card,.origin-card,.product-card,.account-card,.supplier-form{box-shadow:0 4px 18px rgba(7,27,73,.035)}
+.exporter-card:hover,.origin-card:hover{transform:translateY(-2px);transition:transform .18s ease,box-shadow .18s ease;box-shadow:0 12px 28px rgba(7,27,73,.08)}
+input,select,textarea,button{font:inherit}
+button:disabled{cursor:not-allowed}
+::selection{background:#D9A928;color:#071B49}
+@media(max-width:600px){
+  html{scroll-padding-top:112px}
+  section[id]{scroll-margin-top:112px}
+  .topbar{position:relative}
+  .topbar nav{overflow-x:auto;gap:18px;justify-content:flex-start;white-space:nowrap;scrollbar-width:thin}
+  .topbar nav a{flex:0 0 auto;padding:8px 0}
+  .hero-actions{flex-wrap:wrap}
+  .product-actions{justify-content:flex-start}
+  .product-actions .button{flex:1 1 125px}
+  .section-head{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
