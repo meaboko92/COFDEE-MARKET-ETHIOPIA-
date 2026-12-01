@@ -47,7 +47,8 @@ export default function JobFinder() {
   async function submitJob(event) {
     event.preventDefault();
     if (!supabase || !user) { setError('Sign in to your MEA BOKO account before posting a job.'); return; }
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const job = {
       employer_id: user.id,
       title: String(form.get('title') || '').trim(),
@@ -68,7 +69,7 @@ export default function JobFinder() {
     if (insertError) { setError(insertError.message); return; }
     setNotice('Your job posting was submitted for review. It will appear publicly after approval.');
     setShowEmployerForm(false);
-    event.currentTarget.reset();
+    formElement.reset();
   }
 
   async function applyForJob(event) {
