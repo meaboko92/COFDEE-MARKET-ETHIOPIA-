@@ -376,3 +376,22 @@ button:disabled{cursor:not-allowed}
 
 .verify-adult-confirm{display:flex;align-items:flex-start;gap:10px;margin:16px 0;padding:13px 14px;background:#f5f7f3;border:1px solid #dce4db;border-radius:10px;color:#425448;font-size:12px;line-height:1.6}
 .verify-adult-confirm input{margin-top:3px;accent-color:var(--green);flex:0 0 auto}
+
+
+/* Customer inquiry form */
+.customer-inquiry-section{background:#f2f5f8}
+.customer-inquiry-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;align-items:start}
+.customer-inquiry-copy{padding:22px 4px}
+.customer-inquiry-copy h3{font:600 27px 'Playfair Display',serif;color:#071B49;margin:0 0 12px}
+.customer-inquiry-copy p,.customer-inquiry-copy li{font-size:13px;line-height:1.8;color:#68758a}
+.customer-inquiry-copy ul{padding-left:19px;margin:18px 0}
+.customer-inquiry-copy li{margin:7px 0}
+.customer-inquiry-copy .customer-inquiry-note{padding:12px 14px;border-left:3px solid #D9A928;background:#fff;font-size:11px}
+.customer-inquiry-card{padding:26px;background:#fff;border:1px solid #e0e6ee;border-radius:9px;box-shadow:0 10px 30px rgba(7,27,73,.06)}
+.customer-inquiry-card form{display:grid;gap:10px}
+.customer-inquiry-card label{display:block;margin:0 0 5px;color:#526078;font-size:11px;font-weight:700}
+.customer-inquiry-card input,.customer-inquiry-card select,.customer-inquiry-card textarea{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #dce4ee;border-radius:5px;background:#fff;color:#172b4d;font:12px 'DM Sans',sans-serif;outline:none}
+.customer-inquiry-card input:focus,.customer-inquiry-card select:focus,.customer-inquiry-card textarea:focus{border-color:#087A45;box-shadow:0 0 0 3px #087A4518}
+.customer-inquiry-card textarea{resize:vertical}
+.customer-inquiry-privacy{margin:3px 0 0;color:#7b8798;font-size:10px;line-height:1.6}
+@media(max-width:700px){.customer-inquiry-layout{grid-template-columns:1fr;gap:12px}.customer-inquiry-section{padding-top:48px;padding-bottom:48px}.customer-inquiry-card{padding:19px 15px}.customer-inquiry-card .form-row{grid-template-columns:1fr;gap:0}}
