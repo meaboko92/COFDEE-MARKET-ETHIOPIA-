@@ -10,7 +10,7 @@ export default function CustomerVerificationPanel(){
  }
  useEffect(()=>{let live=true;(async()=>{const {data:{user:u}}=await supabase.auth.getUser();if(!live)return;setUser(u||null);if(!u)return;const p=await supabase.from('profiles').select('role').eq('id',u.id).maybeSingle();if(!live)return;setAdmin(p.data?.role==='admin');await refresh(u)})();return()=>{live=false}},[]);
  async function submit(e){
-  e.preventDefault();setErr('');setMsg('');if(!user){setErr('Sign in first.');return}
+  e.preventDefault();const form=e.currentTarget;setErr('');setMsg('');if(!user){setErr('Sign in first.');return}
   const chosen=Object.entries(files).filter(([,f])=>f);if(!name.trim()||!chosen.length){setErr('Enter your business/customer name and select at least one document.');return}
   for(const [,f] of chosen){if(!MIME.includes(f.type)){setErr('PDF, JPG or PNG files only.');return}if(f.size>10*1024*1024){setErr('Each file must be 10 MB or smaller.');return}}
   setBusy(true);let bid=null;const paths=[];
@@ -20,7 +20,7 @@ export default function CustomerVerificationPanel(){
     const up=await supabase.storage.from('supplier-verification').upload(path,f,{contentType:f.type,upsert:false});if(up.error)throw up.error;paths.push(path);
     const ins=await supabase.from('business_documents').insert({business_id:bid,owner_id:user.id,document_type:type,file_name:f.name,storage_path:path,verification_status:'pending'});if(ins.error)throw ins.error;
    }
-   setMsg('Documents uploaded securely. Status: Pending review.');setName('');setPhone('');setEmail('');setFiles({});e.currentTarget.reset();await refresh(user);
+   setMsg('Documents uploaded securely. Status: Pending review.');setName('');setPhone('');setEmail('');setFiles({});form.reset();await refresh(user);
   }catch(x){if(paths.length)await supabase.storage.from('supplier-verification').remove(paths);if(bid)await supabase.from('businesses').delete().eq('id',bid).eq('owner_id',user.id);setErr(x.message||'Submission failed.')}
   finally{setBusy(false)}
  }
