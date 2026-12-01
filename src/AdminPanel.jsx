@@ -256,7 +256,7 @@ export default function AdminPanel() {
 
   if (!isSupabaseConfigured || checking || !admin) return null;
 
-  const pendingApplications = applications.filter((item) => item.status === 'pending' || item.status === 'under_review');
+  const pendingApplications = applications.filter((item) => !['approved', 'rejected'].includes(String(item.status || '').toLowerCase()));
   const pendingListings = listings.filter((item) => item.status === 'pending');
   const pendingTelegramCoffeeOffers = telegramCoffeeOffers.filter((item) => item.status === 'pending');
   const openInquiries = inquiries.filter((item) => item.status !== 'closed');
