@@ -1,21 +1,25 @@
 -- MEA BOKO customer/business document verification
 -- Private storage; users see only their own records; administrators review documents.
 
-create or replace function public.is_meaboko_admin()
+create schema if not exists private;
+revoke all on schema private from public;
+grant usage on schema private to authenticated;
+
+create or replace function private.is_meaboko_admin()
 returns boolean
 language sql
 stable
 security definer
-set search_path = public
-as $$
-  select exists (
+set search_path = ''
+as $
+  select auth.uid() is not null and exists (
     select 1 from public.profiles p
     where p.id = auth.uid() and p.role = 'admin'
   );
-$$;
+$;
 
-revoke all on function public.is_meaboko_admin() from public;
-grant execute on function public.is_meaboko_admin() to authenticated;
+revoke all on function private.is_meaboko_admin() from public;
+grant execute on function private.is_meaboko_admin() to authenticated;
 
 create table if not exists public.businesses (
   id uuid primary key default gen_random_uuid(),
@@ -28,7 +32,8 @@ create table if not exists public.businesses (
   verification_status text not null default 'pending'
     check (verification_status in ('pending','under_review','verified','rejected')),
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  unique (id, owner_id)
 );
 
 create index if not exists businesses_owner_created_idx
@@ -63,7 +68,7 @@ alter table public.business_documents enable row level security;
 drop policy if exists "businesses_select_owner_or_admin" on public.businesses;
 create policy "businesses_select_owner_or_admin"
   on public.businesses for select to authenticated
-  using (owner_id = auth.uid() or public.is_meaboko_admin());
+  using (owner_id = auth.uid() or private.is_meaboko_admin());
 
 drop policy if exists "businesses_insert_owner" on public.businesses;
 create policy "businesses_insert_owner"
@@ -73,18 +78,18 @@ create policy "businesses_insert_owner"
 drop policy if exists "businesses_admin_update" on public.businesses;
 create policy "businesses_admin_update"
   on public.businesses for update to authenticated
-  using (public.is_meaboko_admin())
-  with check (public.is_meaboko_admin());
+  using (private.is_meaboko_admin())
+  with check (private.is_meaboko_admin());
 
 drop policy if exists "businesses_admin_delete" on public.businesses;
 create policy "businesses_admin_delete"
   on public.businesses for delete to authenticated
-  using (public.is_meaboko_admin());
+  using (private.is_meaboko_admin());
 
 drop policy if exists "business_documents_select_owner_or_admin" on public.business_documents;
 create policy "business_documents_select_owner_or_admin"
   on public.business_documents for select to authenticated
-  using (owner_id = auth.uid() or public.is_meaboko_admin());
+  using (owner_id = auth.uid() or private.is_meaboko_admin());
 
 drop policy if exists "business_documents_insert_owner" on public.business_documents;
 create policy "business_documents_insert_owner"
@@ -101,13 +106,13 @@ create policy "business_documents_insert_owner"
 drop policy if exists "business_documents_admin_update" on public.business_documents;
 create policy "business_documents_admin_update"
   on public.business_documents for update to authenticated
-  using (public.is_meaboko_admin())
-  with check (public.is_meaboko_admin());
+  using (private.is_meaboko_admin())
+  with check (private.is_meaboko_admin());
 
 drop policy if exists "business_documents_admin_delete" on public.business_documents;
 create policy "business_documents_admin_delete"
   on public.business_documents for delete to authenticated
-  using (public.is_meaboko_admin());
+  using (private.is_meaboko_admin());
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('supplier-verification', 'supplier-verification', false, 10485760,
@@ -132,7 +137,7 @@ create policy "supplier_verification_read_owner_or_admin"
     bucket_id = 'supplier-verification'
     and (
       split_part(name, '/', 1) = auth.uid()::text
-      or public.is_meaboko_admin()
+      or private.is_meaboko_admin()
     )
   );
 
@@ -143,6 +148,6 @@ create policy "supplier_verification_delete_owner_or_admin"
     bucket_id = 'supplier-verification'
     and (
       split_part(name, '/', 1) = auth.uid()::text
-      or public.is_meaboko_admin()
+      or private.is_meaboko_admin()
     )
   );
