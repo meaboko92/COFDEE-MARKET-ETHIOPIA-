@@ -3,7 +3,7 @@ import {supabase} from './lib/supabase';
 const TYPES=[['fayda_national_id','Ethiopia Fayda National ID'],['passport','Passport'],['business_license','Business licence'],['tax_id','Tax ID / TIN certificate']];
 const MIME=['application/pdf','image/jpeg','image/png'];
 export default function CustomerVerificationPanel(){
- const [user,setUser]=useState(null),[admin,setAdmin]=useState(false),[businesses,setBusinesses]=useState([]),[docs,setDocs]=useState([]),[name,setName]=useState(''),[kind,setKind]=useState('supplier'),[phone,setPhone]=useState(''),[email,setEmail]=useState(''),[files,setFiles]=useState({}),[busy,setBusy]=useState(false),[msg,setMsg]=useState(''),[err,setErr]=useState('');
+ const [user,setUser]=useState(null),[admin,setAdmin]=useState(false),[businesses,setBusinesses]=useState([]),[docs,setDocs]=useState([]),[name,setName]=useState(''),[kind,setKind]=useState('supplier'),[phone,setPhone]=useState(''),[email,setEmail]=useState(''),[files,setFiles]=useState({}),[adultConfirm,setAdultConfirm]=useState(false),[busy,setBusy]=useState(false),[msg,setMsg]=useState(''),[err,setErr]=useState('');
  async function refresh(u){
   const a=await supabase.from('businesses').select('id,business_name,verification_status').eq('owner_id',u.id).order('created_at',{ascending:false});setBusinesses(a.data||[]);
   const d=await supabase.from('business_documents').select('id,business_id,document_type,file_name,storage_path,verification_status,businesses(business_name)').order('uploaded_at',{ascending:false});setDocs(d.data||[]);
@@ -11,7 +11,7 @@ export default function CustomerVerificationPanel(){
  useEffect(()=>{let live=true;(async()=>{const {data:{user:u}}=await supabase.auth.getUser();if(!live)return;setUser(u||null);if(!u)return;const p=await supabase.from('profiles').select('role').eq('id',u.id).maybeSingle();if(!live)return;setAdmin(p.data?.role==='admin');await refresh(u)})();return()=>{live=false}},[]);
  async function submit(e){
   e.preventDefault();const form=e.currentTarget;setErr('');setMsg('');if(!user){setErr('Sign in first.');return}
-  const chosen=Object.entries(files).filter(([,f])=>f);if(!name.trim()||!chosen.length){setErr('Enter your business/customer name and select at least one document.');return}
+  const chosen=Object.entries(files).filter(([,f])=>f);if(!adultConfirm){setErr('An adult account holder or authorized adult representative must submit identity documents.');return}if(!name.trim()||!chosen.length){setErr('Enter your business/customer name and select at least one document.');return}
   for(const [,f] of chosen){if(!MIME.includes(f.type)){setErr('PDF, JPG or PNG files only.');return}if(f.size>10*1024*1024){setErr('Each file must be 10 MB or smaller.');return}}
   setBusy(true);let bid=null;const paths=[];
   try{
@@ -38,7 +38,7 @@ export default function CustomerVerificationPanel(){
  <label>Customer / business name<input value={name} onChange={e=>setName(e.target.value)} maxLength={120} required placeholder="Registered business or customer name"/></label>
  <div className="form-row"><label>Business category<select value={kind} onChange={e=>setKind(e.target.value)}><option value="supplier">Supplier</option><option value="buyer">Buyer</option><option value="exporter">Exporter</option><option value="broker">Broker / intermediary</option><option value="other">Other</option></select></label><label>Phone / WhatsApp<input value={phone} onChange={e=>setPhone(e.target.value)} maxLength={30} placeholder="+251…"/></label></div>
  <label>Email<input type="email" value={email} onChange={e=>setEmail(e.target.value)} maxLength={254} placeholder={user.email||'Email address'}/></label>
- <div className="verify-file-grid">{TYPES.map(([k,label])=><label className="verify-file" key={k}><span>{label}</span><input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" onChange={e=>setFiles(v=>({...v,[k]:e.target.files?.[0]||null}))}/><small>{files[k]?.name||'PDF / JPG / PNG · Max 10 MB'}</small></label>)}</div>
+ <label className="verify-adult-confirm"><input type="checkbox" checked={adultConfirm} onChange={e=>setAdultConfirm(e.target.checked)}/> I am 18 or older, or I am an authorized adult representative submitting these documents for the business.</label><div className="verify-file-grid">{TYPES.map(([k,label])=><label className="verify-file" key={k}><span>{label}</span><input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" onChange={e=>setFiles(v=>({...v,[k]:e.target.files?.[0]||null}))}/><small>{files[k]?.name||'PDF / JPG / PNG · Max 10 MB'}</small></label>)}</div>
  {err&&<p className="notice error-notice" role="alert">{err}</p>}{msg&&<p className="notice success-notice" role="status">{msg}</p>}<button className="button button-gold form-submit" disabled={busy}>{busy?'Uploading securely…':'Submit for verification'} ↗</button></form>
  <div className="verify-card"><h3>Your verification status</h3>{businesses.length?businesses.map(b=><div className="verify-business" key={b.id}><b>{b.business_name}</b><span className={'verify-status status-'+b.verification_status}>{b.verification_status}</span></div>):<p>No applications yet.</p>}</div>
  </>}
