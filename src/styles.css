@@ -395,3 +395,13 @@ button:disabled{cursor:not-allowed}
 .customer-inquiry-card textarea{resize:vertical}
 .customer-inquiry-privacy{margin:3px 0 0;color:#7b8798;font-size:10px;line-height:1.6}
 @media(max-width:700px){.customer-inquiry-layout{grid-template-columns:1fr;gap:12px}.customer-inquiry-section{padding-top:48px;padding-bottom:48px}.customer-inquiry-card{padding:19px 15px}.customer-inquiry-card .form-row{grid-template-columns:1fr;gap:0}}
+
+
+/* Admin refresh: responsive module navigation and refresh feedback */
+.admin-refresh-time{display:block;margin-top:7px;color:#718096;font-size:11px}
+.admin-quick-nav{position:sticky;top:8px;z-index:5;display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:10px;margin:14px 0 20px;background:#fff;border:1px solid #e2e8ef;border-radius:12px;box-shadow:0 5px 18px rgba(7,27,73,.05);scrollbar-width:thin}
+.admin-quick-nav a{flex:0 0 auto;padding:8px 11px;border-radius:7px;background:#f1f5f2;color:#173f2b;text-decoration:none;font-size:11px;font-weight:700;white-space:nowrap}
+.admin-quick-nav a:hover,.admin-quick-nav a:focus-visible{background:#e1eee4;color:#0b6038}
+.admin-block h3[id]{scroll-margin-top:90px}
+.admin-heading button:disabled{opacity:.65;cursor:wait}
+@media(max-width:650px){.admin-quick-nav{top:4px;margin:10px -4px 16px;padding:8px}.admin-quick-nav a{padding:8px 10px}.admin-heading{align-items:flex-start;gap:12px}.admin-heading button{width:100%}}
