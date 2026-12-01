@@ -405,3 +405,33 @@ button:disabled{cursor:not-allowed}
 .admin-block h3[id]{scroll-margin-top:90px}
 .admin-heading button:disabled{opacity:.65;cursor:wait}
 @media(max-width:650px){.admin-quick-nav{top:4px;margin:10px -4px 16px;padding:8px}.admin-quick-nav a{padding:8px 10px}.admin-heading{align-items:flex-start;gap:12px}.admin-heading button{width:100%}}
+
+
+/* MEA BOKO Job Finder */
+.job-finder-section{background:#f5f7f5}
+.job-finder-intro{display:flex;gap:14px;align-items:center;margin:20px 0;padding:15px 18px;background:#071B49;border-radius:8px;color:#fff}
+.job-finder-intro strong{color:#D9A928;white-space:nowrap}
+.job-finder-intro span{font-size:11px;line-height:1.6;color:#e1e8f1}
+.job-search-controls{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:22px 0}
+.job-search-controls input,.job-search-controls select,.job-form input,.job-form select,.job-form textarea{width:100%;padding:13px;border:1px solid #dce4ee;border-radius:5px;background:#fff;color:#172b4d;font:12px 'DM Sans',sans-serif}
+.job-form{display:grid;gap:12px;margin:22px 0;padding:24px;background:#fff;border:1px solid #e0e6ee;border-radius:9px;box-shadow:0 8px 24px rgba(7,27,73,.05)}
+.job-form h3{margin:0;color:#071B49;font:600 23px 'Playfair Display',serif}
+.job-form>label,.job-form .form-row label{display:block;color:#526078;font-size:11px;font-weight:700}
+.job-form input,.job-form select,.job-form textarea{display:block;margin-top:7px}
+.job-form textarea{resize:vertical}
+.job-form-hint{padding:12px;background:#fff8e9;border-radius:6px;color:#72551d;font-size:12px;line-height:1.6}
+.job-listings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.job-card{padding:22px;background:#fff;border:1px solid #e0e6ee;border-radius:8px;box-shadow:0 5px 18px rgba(7,27,73,.04)}
+.job-card-top,.job-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.job-category,.job-type{padding:6px 9px;border-radius:99px;background:#e7f1e9;color:#087A45;font-size:10px;font-weight:700}
+.job-type{background:#f8f0df;color:#76591f}
+.job-card h3{margin:16px 0 5px;color:#071B49;font:600 22px 'Playfair Display',serif}
+.job-company{margin:0;color:#42546b;font-size:12px;font-weight:700}
+.job-location{margin:10px 0;color:#68758a;font-size:11px}
+.job-description{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;min-height:68px;color:#68758a;font-size:12px;line-height:1.7}
+.job-salary{color:#087A45;font-size:12px;font-weight:700}
+.job-card-bottom{margin-top:17px;padding-top:14px;border-top:1px solid #edf0f4}
+.job-card-bottom small{color:#758195;font-size:10px}
+.job-card-bottom .button{white-space:nowrap}
+@media(max-width:760px){.job-search-controls{grid-template-columns:1fr 1fr}.job-listings-grid{grid-template-columns:1fr}.job-finder-intro{align-items:flex-start;flex-direction:column;gap:5px}}
+@media(max-width:520px){.job-search-controls{grid-template-columns:1fr}.job-form{padding:16px}.job-card{padding:17px}.job-finder-section .section-head{align-items:flex-start;flex-direction:column}}
