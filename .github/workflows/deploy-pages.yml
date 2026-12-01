@@ -2,7 +2,7 @@ name: Deploy MEA BOKO to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, developer/quality-gates]
   workflow_dispatch:
 
 permissions:
@@ -26,6 +26,8 @@ jobs:
           node-version: 24
       - name: Install dependencies
         run: npm install
+      - name: Check core app integrations
+        run: npm run check
       - name: Build website
         run: npm run build
         env:
