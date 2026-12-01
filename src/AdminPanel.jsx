@@ -28,9 +28,12 @@ export default function AdminPanel() {
   const [verificationAudit, setVerificationAudit] = useState([]);
   const [documentNotes, setDocumentNotes] = useState({});
   const [applicationNotes, setApplicationNotes] = useState({});
+  const [dashboardLoading, setDashboardLoading] = useState(false);
+  const [lastRefreshed, setLastRefreshed] = useState(null);
 
   const loadDashboard = useCallback(async () => {
     if (!supabase) return;
+    setDashboardLoading(true);
     setError('');
     const [appsResult, listingsResult, telegramOffersResult, inquiriesResult, ordersResult, shipmentsResult, deliveryConfirmationsResult, tradeDocumentsResult, exportDetailsResult, buyerProfilesResult, paymentsResult, profilesResult, roleAuditResult, supplierAuditResult, verificationDocumentsResult, verificationAuditResult] = await Promise.all([
       supabase.from('supplier_applications')
@@ -86,6 +89,8 @@ export default function AdminPanel() {
     setDeliveryConfirmations(deliveryConfirmationsResult.data || []);
     setTradeDocuments(tradeDocumentsResult.data || []);
     setExportDetails(exportDetailsResult.data || []);
+    setLastRefreshed(new Date());
+    setDashboardLoading(false);
   }, []);
 
   const checkAdmin = useCallback(async (currentUser) => {
@@ -302,7 +307,8 @@ export default function AdminPanel() {
   })).filter((item) => item.quantity || item.value);
 
   return <section className="admin-section" id="admin">\n    <PrivateBuyerLeads />
-    <div className="admin-heading"><div><p className="eyebrow">PRIVATE MANAGEMENT</p><h2>MEA BOKO Admin Dashboard</h2><p>Review supplier applications, moderate coffee listings and follow buyer inquiries.</p></div><button className="button button-dark" onClick={loadDashboard}>Refresh dashboard ↻</button></div>
+    <div className="admin-heading"><div><p className="eyebrow">PRIVATE MANAGEMENT</p><h2>MEA BOKO Admin Dashboard</h2><p>Manage marketplace operations, customer relationships, trade and compliance from one workspace.</p>{lastRefreshed && <small className="admin-refresh-time">Last refreshed: {lastRefreshed.toLocaleString()}</small>}</div><button className="button button-dark" onClick={loadDashboard} disabled={dashboardLoading}>{dashboardLoading ? 'Refreshing…' : 'Refresh dashboard ↻'}</button></div>
+    <nav className="admin-quick-nav" aria-label="Admin module shortcuts"><a href="#admin-accounts">Accounts</a><a href="#admin-inventory">Inventory</a><a href="#admin-finance">Finance</a><a href="#admin-buyers">Buyers</a><a href="#admin-suppliers">Suppliers</a><a href="#admin-verification">Verification</a><a href="#admin-listings">Listings</a><a href="#admin-inquiries">Inquiries</a><a href="#admin-logistics">Logistics</a><a href="#admin-exports">Exports</a><a href="#admin-documents">Documents</a><a href="#admin-orders">Orders</a></nav>
     {error && <div className="notice error-notice">{error}</div>}
     {notice && <div className="notice account-message">{notice}</div>}
     <div className="admin-stats">
@@ -312,7 +318,7 @@ export default function AdminPanel() {
       <div><strong>{orders.length}</strong><span>Trade orders</span><small>{activeOrders.length} active</small></div>
     </div>
     <div className="admin-block">
-      <div className="admin-block-head"><h3>Account roles & permissions</h3><span>{profiles.length} accounts loaded · latest 200</span></div>
+      <div className="admin-block-head"><h3 id="admin-accounts">Account roles & permissions</h3><span>{profiles.length} accounts loaded · latest 200</span></div>
       <p className="account-hint">Only administrators can change account roles. Buyer accounts can trade as buyers; supplier tools remain controlled by supplier application approval. You cannot change your own administrator role, and the last administrator is protected.</p>
       {profiles.length ? profiles.map((profile) => <article className="admin-record" key={profile.id}>
         <div className="admin-record-main">
@@ -335,7 +341,7 @@ export default function AdminPanel() {
       </article>) : <p className="admin-empty">No role changes have been recorded.</p>}
     </div>
     <div className="admin-block">
-      <div className="admin-block-head"><h3>Low-stock alerts</h3><span>{lowStockListings.length} listings need attention</span></div>
+      <div className="admin-block-head"><h3 id="admin-inventory">Low-stock alerts</h3><span>{lowStockListings.length} listings need attention</span></div>
       {lowStockListings.length ? lowStockListings.map((listing) => <article className="admin-record" key={listing.id}>
         <div className="admin-record-main"><h4>{listing.name}</h4>
           <p>{Number(listing.available_quantity_kg).toLocaleString()} kg available · {Number(listing.reserved_quantity_kg || 0).toLocaleString()} kg reserved · alert threshold {Number(listing.low_stock_threshold_kg || 0).toLocaleString()} kg</p>
@@ -365,7 +371,7 @@ export default function AdminPanel() {
       <p className="account-hint">Inventory is the quantity entered on approved listings; it is not automatically reduced when orders are placed. Sales figures include confirmed and fulfilled orders only, and are based on agreed prices where available. Dashboard data is limited to the latest 100 listings, 100 supplier applications and 100 orders.</p>
     </div>
     <div className="admin-block financial-report-block">
-      <div className="admin-block-head"><h3>Financial reports & trade accounting</h3><button className="button button-dark" type="button" onClick={downloadFinancialReport}>Export CSV report ↓</button></div>
+      <div className="admin-block-head"><h3 id="admin-finance">Financial reports & trade accounting</h3><button className="button button-dark" type="button" onClick={downloadFinancialReport}>Export CSV report ↓</button></div>
       <p className="account-hint">Summary covers the latest 100 orders and up to 300 payment records loaded by this dashboard. Order value is quantity × agreed price per kg. Only records marked verified are deducted; pending entries are shown separately.</p>
       <div className="admin-stats">
         {financialSummary.filter((item) => item.orderCount || item.pendingPayments || item.verifiedPayments).map((item) => <div key={item.currency}>
@@ -399,7 +405,7 @@ export default function AdminPanel() {
       <p className="account-hint">Verification is an internal record status only. Confirm funds with the relevant payment provider or bank before marking a record verified. MEA BOKO does not process these payments.</p>
     </div>
     <div className="admin-block">
-      <div className="admin-block-head"><h3>International buyer directory</h3><span>{buyerProfiles.length} profiles</span></div>
+      <div className="admin-block-head"><h3 id="admin-buyers">International buyer directory</h3><span>{buyerProfiles.length} profiles</span></div>
       {buyerProfiles.length ? buyerProfiles.map((buyer) => <article className="admin-record" key={buyer.buyer_id}>
         <div className="admin-record-main"><div><h4>{buyer.company_name || 'Buyer company not provided'}</h4><span className="listing-status status-approved">{buyer.business_type.replaceAll('_',' ')}</span></div>
           <p>{[buyer.city,buyer.country].filter(Boolean).join(', ') || 'Location not provided'}</p>
@@ -411,7 +417,7 @@ export default function AdminPanel() {
       </article>) : <p className="admin-empty">No buyer business profiles have been added yet.</p>}
     </div>
     <div className="admin-block">
-      <div className="admin-block-head"><h3>Supplier applications</h3><span>{pendingApplications.length} to review</span></div>
+      <div className="admin-block-head"><h3 id="admin-suppliers">Supplier applications</h3><span>{pendingApplications.length} to review</span></div>
       {applications.length ? applications.map((item) => <article className="admin-record" key={item.id}>
         <div className="admin-record-main"><div><h4>{item.business_name}</h4><span className={'listing-status status-'+item.status}>{item.status.replace('_',' ')}</span></div><p>{item.contact_person} · {item.business_role}</p><p><a href={'mailto:'+item.email}>{item.email}</a> · {item.phone}</p><p>Market: {item.market_interest}</p>{item.coffee_details && <p>{item.coffee_details}</p>}<small>{new Date(item.created_at).toLocaleString()}</small></div>
         <div className="admin-actions"><label className="application-review-note">Administrator review note<textarea rows="2" maxLength="1000" value={applicationNotes[item.id] ?? item.review_note ?? ''} onChange={(event) => setApplicationNotes((current) => ({ ...current, [item.id]: event.target.value }))} placeholder="Optional reason or verification note" /></label>{item.status !== 'approved' && <button className="button button-gold" disabled={busyId===item.id} onClick={() => reviewSupplierApplication(item,'approved')}>Approve & verify supplier</button>}{item.status !== 'under_review' && item.status !== 'approved' && <button className="admin-secondary" disabled={busyId===item.id} onClick={() => reviewSupplierApplication(item,'under_review')}>Mark under review</button>}{item.status !== 'rejected' && <button className="admin-danger" disabled={busyId===item.id} onClick={() => reviewSupplierApplication(item,'rejected')}>Reject application</button>}{item.reviewed_at && <small>Last reviewed {new Date(item.reviewed_at).toLocaleString()}</small>}</div>
@@ -423,7 +429,7 @@ export default function AdminPanel() {
       }) : <p className="admin-empty">No supplier decisions have been recorded yet.</p>}
     </div>
     <div className="admin-block">
-      <div className="admin-block-head"><h3>Supplier business document verification</h3><span>{verificationDocuments.filter((item) => item.status === 'pending').length} awaiting review</span></div>
+      <div className="admin-block-head"><h3 id="admin-verification">Supplier business document verification</h3><span>{verificationDocuments.filter((item) => item.status === 'pending').length} awaiting review</span></div>
       <p className="account-hint">Review business registration, trade and cooperative documents. Files are private and open through short-lived administrator links.</p>
       {verificationDocuments.length ? verificationDocuments.map((document) => {
         const application = applications.find((item) => item.id === document.application_id);
@@ -460,21 +466,21 @@ export default function AdminPanel() {
       </article>) : <p className="admin-empty">No Telegram coffee offers have been submitted yet.</p>}
     </div>
     <div className="admin-block">
-      <div className="admin-block-head"><h3>Coffee listing moderation</h3><span>{pendingListings.length} to review</span></div>
+      <div className="admin-block-head"><h3 id="admin-listings">Coffee listing moderation</h3><span>{pendingListings.length} to review</span></div>
       {listings.length ? listings.map((item) => <article className="admin-record" key={item.id}>
         <div className="admin-record-main">{item.photo_url && <img className="admin-coffee-photo" src={item.photo_url} alt={item.name + " product"} loading="lazy" />}<div><h4>{item.name}</h4><span className={'listing-status status-'+item.status}>{item.status.replace('_',' ')}</span></div><p>{item.origins?.name || 'Ethiopia'} · {item.product_type.replaceAll('_',' ')} · {item.market}</p><p>{item.process || 'Process not specified'} · {item.grade || 'Grade not specified'}</p><p>{item.quantity_kg ?? 'Quantity not specified'} kg · {item.price ?? 'Price on request'} {item.currency}</p><small>{new Date(item.created_at).toLocaleString()}</small></div>
         <div className="admin-actions">{item.status !== 'approved' && <button className="button button-gold" disabled={busyId===item.id} onClick={() => changeStatus('coffee_listings',item.id,'approved')}>Approve listing</button>}{item.status !== 'rejected' && <button className="admin-danger" disabled={busyId===item.id} onClick={() => changeStatus('coffee_listings',item.id,'rejected')}>Reject</button>}{item.status === 'approved' && <button className="admin-secondary" disabled={busyId===item.id} onClick={() => changeStatus('coffee_listings',item.id,'sold_out')}>Mark sold out</button>}</div>
       </article>) : <p className="admin-empty">No coffee listings submitted yet.</p>}
     </div>
     <div className="admin-block">
-      <div className="admin-block-head"><h3>Buyer inquiries</h3><span>{openInquiries.length} open</span></div>
+      <div className="admin-block-head"><h3 id="admin-inquiries">Buyer inquiries</h3><span>{openInquiries.length} open</span></div>
       {inquiries.length ? inquiries.map((item) => <article className="admin-record" key={item.id}>
         <div className="admin-record-main"><div><h4>{item.name}</h4><span className={'listing-status status-'+item.status}>{item.status.replace('_',' ')}</span></div><p><a href={'mailto:'+item.email}>{item.email}</a>{item.phone ? ' · '+item.phone : ''}</p><p>{item.message}</p><small>Listing reference: {item.listing_id || 'General inquiry'} · {new Date(item.created_at).toLocaleString()}</small></div>
         <div className="admin-actions">{item.status !== 'in_progress' && item.status !== 'closed' && <button className="admin-secondary" disabled={busyId===item.id} onClick={() => changeStatus('inquiries',item.id,'in_progress')}>Mark in progress</button>}{item.status !== 'closed' && <button className="button button-gold" disabled={busyId===item.id} onClick={() => changeStatus('inquiries',item.id,'closed')}>Close inquiry</button>}</div>
       </article>) : <p className="admin-empty">No buyer inquiries yet.</p>}
     </div>
     <div className="admin-block">
-      <div className="admin-block-head"><h3>Delivery tracking</h3><span>{shipments.length} shipments · {deliveryConfirmations.length} receipts confirmed</span></div>
+      <div className="admin-block-head"><h3 id="admin-logistics">Delivery tracking</h3><span>{shipments.length} shipments · {deliveryConfirmations.length} receipts confirmed</span></div>
       {shipments.length ? shipments.map((shipment) => {
         const order = orders.find((record) => record.id === shipment.order_id);
         const receipt = deliveryConfirmations.find((record) => record.shipment_id === shipment.id);
@@ -490,7 +496,7 @@ export default function AdminPanel() {
       }) : <p className="admin-empty">No shipments have been registered yet. Suppliers can add tracking details after an order is confirmed.</p>}
     </div>
     <div className="admin-block">
-      <div className="admin-block-head"><h3>Export operations report</h3><span>{exportDetails.length} shipment profiles</span></div>
+      <div className="admin-block-head"><h3 id="admin-exports">Export operations report</h3><span>{exportDetails.length} shipment profiles</span></div>
       <div className="export-report-stats">
         <div><b>{exportDetails.length}</b><small>Profiles recorded</small></div>
         <div><b>{new Set(exportDetails.map((row) => row.destination_country.trim().toLowerCase())).size}</b><small>Destination countries</small></div>
@@ -514,7 +520,7 @@ export default function AdminPanel() {
       }) : <p className="admin-empty">No export shipment profiles have been recorded yet.</p>}
     </div>
     <div className="admin-block">
-      <div className="admin-block-head"><h3>Export trade documents</h3><span>{tradeDocuments.length} files · {tradeDocuments.filter((doc) => doc.status === 'uploaded' || doc.status === 'under_review').length} awaiting review</span></div>
+      <div className="admin-block-head"><h3 id="admin-documents">Export trade documents</h3><span>{tradeDocuments.length} files · {tradeDocuments.filter((doc) => doc.status === 'uploaded' || doc.status === 'under_review').length} awaiting review</span></div>
       {tradeDocuments.length ? tradeDocuments.map((doc) => <article className="admin-record" key={doc.id}>
         <div className="admin-record-main"><div><h4>{doc.original_filename}</h4><span className={'listing-status status-'+doc.status}>{doc.status.replaceAll('_',' ')}</span></div>
           <p>Order: {doc.order_id.slice(0,8).toUpperCase()} · Type: {doc.document_type.replaceAll('_',' ')}</p>
@@ -530,7 +536,7 @@ export default function AdminPanel() {
       </article>) : <p className="admin-empty">No export documents have been uploaded.</p>}
     </div>
     <div className="admin-block">
-      <div className="admin-block-head"><h3>Trade order management</h3><span>{activeOrders.length} active</span></div>
+      <div className="admin-block-head"><h3 id="admin-orders">Trade order management</h3><span>{activeOrders.length} active</span></div>
       {orders.length ? orders.map((item) => <article className="admin-record" key={item.id}>
         <div className="admin-record-main"><div><h4>Order {item.id.slice(0,8).toUpperCase()}</h4><span className={'listing-status status-'+item.status}>{item.status}</span></div><p>Buyer account: {item.buyer_id}</p><p>Listing reference: {item.listing_id}</p><p>Quantity: {Number(item.quantity_kg).toLocaleString()} kg · Agreed price: {item.agreed_price ?? 'Not agreed'} {item.currency}</p><small>{new Date(item.created_at).toLocaleString()}</small></div>
         <div className="admin-actions">{item.status !== 'negotiating' && !['fulfilled','cancelled'].includes(item.status) && <button className="admin-secondary" disabled={busyId===item.id} onClick={() => changeStatus('orders',item.id,'negotiating')}>Negotiating</button>}{!['confirmed','fulfilled','cancelled'].includes(item.status) && <button className="button button-gold" disabled={busyId===item.id} onClick={() => changeStatus('orders',item.id,'confirmed')}>Confirm order</button>}{item.status === 'confirmed' && <button className="button button-gold" disabled={busyId===item.id} onClick={() => changeStatus('orders',item.id,'fulfilled')}>Mark fulfilled</button>}{!['fulfilled','cancelled'].includes(item.status) && <button className="admin-danger" disabled={busyId===item.id} onClick={() => changeStatus('orders',item.id,'cancelled')}>Cancel</button>}</div>
