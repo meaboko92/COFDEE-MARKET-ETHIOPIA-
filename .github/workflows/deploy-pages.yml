@@ -2,7 +2,9 @@ name: Deploy MEA BOKO to GitHub Pages
 
 on:
   push:
-    branches: [main, developer/quality-gates]
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -35,15 +37,18 @@ jobs:
           VITE_SUPABASE_URL: https://mccgqmiatxzrcqczazpm.supabase.co
           VITE_SUPABASE_ANON_KEY: sb_publishable_t3-crKMITKev4Wt6TuqMFw_ycOHUj7o
       - name: Configure GitHub Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
         with:
           enablement: true
       - name: Upload website artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
