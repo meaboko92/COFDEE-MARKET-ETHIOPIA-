@@ -128,6 +128,42 @@ export default function App() {
     formElement.reset();
   }
 
+  async function submitCustomerInquiry(event) {
+    event.preventDefault();
+    if (!supabase) {
+      setError('The MEA BOKO database is not connected. Please try again later.');
+      return;
+    }
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
+    const inquiry = {
+      listing_id: null,
+      sender_id: null,
+      name: String(form.get('name') || '').trim(),
+      email: String(form.get('email') || '').trim(),
+      phone: String(form.get('phone') || '').trim() || null,
+      message: '[' + String(form.get('inquiry_type') || 'General inquiry') + '] ' + String(form.get('message') || '').trim(),
+      status: 'new',
+    };
+    if (!inquiry.name || !inquiry.email || !String(form.get('message') || '').trim()) {
+      setError('Please complete your name, email and message.');
+      return;
+    }
+    setBusy(true);
+    setError('');
+    try {
+      const { error: submitError } = await supabase.from('inquiries').insert(inquiry);
+      if (submitError) throw submitError;
+      setInquirySent(true);
+      setInquiryMessage('Thank you. Your inquiry has been submitted to MEA BOKO.');
+      formElement.reset();
+    } catch (submitError) {
+      setError(submitError?.message || 'Your inquiry could not be submitted. Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function submitOrder(event) {
     event.preventDefault();
     if (!supabase || !selectedListing) return;
@@ -244,7 +280,7 @@ export default function App() {
       {isTelegramApp && <div className="announcement" role="status">TELEGRAM MINI APP · MEA BOKO MARKETPLACE</div>}
       <header className="topbar">
         <a className="brand" href="#home" aria-label="MEA BOKO home"><span className="brand-mark">MB</span><span><b>MEA BOKO</b><small>COFFEE ETHIOPIA</small></span></a>
-        <nav><a href="#about">About us</a><a href="#marketplace">Marketplace</a><a href="#exporters">Exporters</a><a href="#showroom">Showroom</a><a href="#suppliers">For suppliers</a><a href="#verification">Verification</a></nav>
+        <nav><a href="#about">About us</a><a href="#marketplace">Marketplace</a><a href="#customer-inquiry">Contact</a><a href="#exporters">Exporters</a><a href="#showroom">Showroom</a><a href="#suppliers">For suppliers</a><a href="#verification">Verification</a></nav>
         <a className="nav-cta" href="#suppliers">Join the market <span>↗</span></a>
       </header>
 
@@ -340,6 +376,31 @@ export default function App() {
       <section className="origins-section section-wrap" id="origins">
         <div className="section-head"><div><p className="eyebrow">THE PLACES BEHIND THE FLAVOR</p><h2>Explore Ethiopian origins</h2><p>Discover the coffee-growing regions represented in our marketplace.</p></div></div>
         <div className="origin-grid">{origins.filter((item) => item.origin_level === 'origin').map((item, index) => <article className={`origin-card origin-${index % 3}`} key={item.id}><span className="origin-number">{String(index + 1).padStart(2, '0')}</span><div><h3>{item.name}</h3><p>{[origins.find((parent) => parent.id === item.parent_id)?.name, item.region].filter(Boolean).join(' · ')}</p>{item.description && <small>{item.description}</small>}</div><span className="origin-arrow">↗</span></article>)}</div>
+      </section>
+
+      <section className="customer-inquiry-section section-wrap" id="customer-inquiry">
+        <div className="section-head">
+          <div><p className="eyebrow">WE ARE HERE TO HELP</p><h2>Customer inquiry</h2><p>Ask about sourcing, coffee availability, partnerships, domestic trade or export opportunities.</p></div>
+          <div className="market-status"><span className="status-dot live" />MEA BOKO customer support</div>
+        </div>
+        <div className="customer-inquiry-layout">
+          <div className="customer-inquiry-copy">
+            <h3>Let’s connect over coffee.</h3>
+            <p>Send your question to our team. Include your preferred coffee origin, product type, approximate quantity and destination market when relevant. We will review your message and follow up using the contact details you provide.</p>
+            <ul><li>Buyer and sourcing inquiries</li><li>Supplier and exporter partnerships</li><li>Domestic and international market questions</li></ul>
+            <p className="customer-inquiry-note">Please do not submit passwords, payment card details or identity document numbers through this form.</p>
+          </div>
+          <div className="customer-inquiry-card">
+            {inquirySent ? <div className="success-panel" role="status"><span>✓</span><b>Inquiry received</b><p>{inquiryMessage}</p><button type="button" className="text-link" onClick={() => setInquirySent(false)}>Send another inquiry</button></div> : !isSupabaseConfigured ? <div className="notice">Customer inquiries are temporarily unavailable because the database is not configured.</div> : <form onSubmit={submitCustomerInquiry}>
+              {error && <div className="notice error-notice" role="alert">{error}</div>}
+              <div className="form-row"><label>Your name<input name="name" autoComplete="name" required maxLength="120" placeholder="Your full name" /></label><label>Email address<input name="email" type="email" autoComplete="email" required maxLength="254" placeholder="name@example.com" /></label></div>
+              <div className="form-row"><label>Phone / WhatsApp (optional)<input name="phone" type="tel" autoComplete="tel" maxLength="40" placeholder="+251…" /></label><label>Inquiry topic<select name="inquiry_type" defaultValue="Buying coffee"><option>Buying coffee</option><option>Supplier partnership</option><option>Export inquiry</option><option>Domestic market</option><option>General question</option></select></label></div>
+              <label>Your message<textarea name="message" rows="5" required minLength="10" maxLength="3000" placeholder="How can MEA BOKO help you?" /></label>
+              <button className="button button-dark form-submit" disabled={busy}>{busy ? 'Submitting…' : 'Submit customer inquiry'} <span>↗</span></button>
+              <p className="customer-inquiry-privacy">Your details are used to respond to this inquiry. Do not include sensitive personal or payment information.</p>
+            </form>}
+          </div>
+        </div>
       </section>
 
       <AccountPanel />
