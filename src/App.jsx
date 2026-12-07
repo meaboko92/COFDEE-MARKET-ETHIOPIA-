@@ -155,6 +155,29 @@ export default function App() {
     try {
       const { error: submitError } = await supabase.from('inquiries').insert(inquiry);
       if (submitError) throw submitError;
+
+      // Forward the same customer inquiry to the shared MEA BOKO Central AI.
+      // URL-encoded POST is a simple browser request and avoids a JSON preflight.
+      const centralAiWebhook = 'https://hook.eu1.make.com/78ye9bra7whgb33c7tkx8gfgrto98s6s';
+      const webhookPayload = new URLSearchParams({
+        name: inquiry.name,
+        email: inquiry.email,
+        phone: inquiry.phone || '',
+        inquiry_type: String(form.get('inquiry_type') || 'General inquiry'),
+        message: String(form.get('message') || '').trim(),
+        source: 'website',
+      });
+      try {
+        await fetch(centralAiWebhook, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: webhookPayload.toString(),
+        });
+      } catch (webhookError) {
+        console.warn('MEA BOKO Central AI forwarding failed; inquiry remains saved in the database.', webhookError);
+      }
+
       setInquirySent(true);
       setInquiryMessage('Thank you. Your inquiry has been submitted to MEA BOKO.');
       formElement.reset();
