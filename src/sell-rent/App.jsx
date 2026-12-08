@@ -1,3 +1,4 @@
+// Shared interface with category-scoped entry points for MEA BOKO mini-apps.
 import { useEffect, useMemo, useState } from 'react';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 
