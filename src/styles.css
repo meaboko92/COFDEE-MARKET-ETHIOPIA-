@@ -552,3 +552,25 @@ button:disabled{cursor:not-allowed}
 .expansion-platform-rule p{margin:8px 0;color:#656b61;font-size:11px;line-height:1.8}
 .expansion-platform-rule small{color:#81786a;font-size:10px;line-height:1.7}
 @media(max-width:650px){.expansion-grid{grid-template-columns:1fr}.expansion-card>p{min-height:0}}
+
+
+/* MEA BOKO Logistics mini-app foundation */
+.logistics-miniapp{padding-top:44px;padding-bottom:56px}
+.logistics-miniapp-hero{padding:clamp(26px,5vw,48px);border-radius:10px;background:linear-gradient(120deg,#142f39,#245a5d);color:#fff}
+.logistics-miniapp-hero .eyebrow{color:#c9d9b8}
+.logistics-miniapp-hero h2{margin:9px 0;color:#fff;font:600 clamp(30px,4.5vw,48px) 'Playfair Display',serif}
+.logistics-miniapp-hero>p:not(.eyebrow){max-width:650px;color:#e0e9e5;font-size:12px;line-height:1.8}
+.logistics-preview-label{display:inline-block;margin-top:13px;padding:8px 11px;border:1px solid #b8cbbd;border-radius:3px;color:#e1ebdc;font-size:9px;font-weight:800;letter-spacing:.12em}
+.logistics-miniapp-heading{margin:28px 0 16px}
+.logistics-miniapp-heading h3{margin:5px 0;color:#2c493f;font:600 25px 'Playfair Display',serif}
+.logistics-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.logistics-service-grid article{padding:20px;border:1px solid #e3e8e4;border-radius:8px;background:#fff}
+.logistics-service-grid article>span{font-size:24px}
+.logistics-service-grid h4{margin:12px 0 6px;color:#304b40;font-size:14px}
+.logistics-service-grid p{margin:0;color:#77766f;font-size:11px;line-height:1.7}
+.logistics-roadmap-note{margin-top:18px;padding:20px;border-left:4px solid #6f9483;border-radius:6px;background:#f0f4f1}
+.logistics-roadmap-note strong{color:#315443;font-size:12px}
+.logistics-roadmap-note p{margin:8px 0;color:#626e66;font-size:11px;line-height:1.8}
+.logistics-roadmap-note small{color:#837b70;font-size:10px;line-height:1.7}
+@media(max-width:650px){.logistics-service-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.logistics-service-grid{grid-template-columns:1fr}}
