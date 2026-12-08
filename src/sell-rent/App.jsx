@@ -4,8 +4,6 @@ import { supabase, isSupabaseConfigured } from '../lib/supabase';
 const CATEGORIES = [
   { id: 'all', label: 'All categories', icon: '✦' },
   { id: 'property', label: 'Houses & Property', icon: '⌂' },
-  { id: 'machinery', label: 'Machinery & Equipment', icon: '⚙' },
-  { id: 'vehicles', label: 'Vehicles', icon: '▰' },
   { id: 'housewares', label: 'Housewares', icon: '▦' },
   { id: 'furniture', label: 'Furniture', icon: '▤' },
   { id: 'electronics', label: 'Electronics', icon: '▣' },
