@@ -166,7 +166,7 @@ export default function SellRentApp() {
   return (
     <div className="sr-app">
       <header className="sr-header">
-        <a className="sr-brand" href="./"><span className="sr-mark">MB</span><span>MEA BOKO<small>SELL & RENT</small></span></a>
+        <a className="sr-brand" href="./b2b.html"><span className="sr-mark">MB</span><span>MEA BOKO<small>SELL & RENT</small></span></a>
         <nav>
           <button className={view === 'browse' ? 'active' : ''} onClick={() => setView('browse')}>Explore</button>
           <button className={view === 'post' ? 'active' : ''} onClick={() => setView('post')}>Post a listing</button>
