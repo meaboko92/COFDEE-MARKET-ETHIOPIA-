@@ -173,6 +173,7 @@ export default function SellRentApp() {
           <button className={view === 'mine' ? 'active' : ''} onClick={() => setView('mine')}>My listings</button>
           {isAdmin && <button className={view === 'admin' ? 'active' : ''} onClick={() => setView('admin')}>Review queue</button>}
         </nav>
+        <a className="sr-nav-link" href="./mea-pay.html">MEA PAY ↗</a>
         <div className="sr-account">
           {user ? <><span className="sr-user">{profile?.full_name || user.email}</span><button className="sr-outline" onClick={signOut}>Sign out</button></> : <button className="sr-solid" onClick={() => setView('account')}>Sign in</button>}
         </div>
