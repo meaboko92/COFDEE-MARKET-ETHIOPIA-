@@ -13,6 +13,7 @@ export default defineConfig({
       input: {
         main: 'index.html',
         sellRent: 'sell-rent.html',
+        mining: 'mining.html',
       },
     },
   },
