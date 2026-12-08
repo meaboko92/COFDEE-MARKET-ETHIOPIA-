@@ -16,6 +16,7 @@ import TrainingMiniApp from './TrainingMiniApp';
 import DatingMarriageMiniApp from './DatingMarriageMiniApp';
 import CreativeAwardsMiniApp from './CreativeAwardsMiniApp';
 import ExpansionMiniApps from './ExpansionMiniApps';
+import LogisticsMiniApp from './LogisticsMiniApp';
 
 const productLabels = {
   green_beans: 'Green coffee beans',
@@ -437,6 +438,7 @@ export default function App() {
       <TrainingMiniApp />
       <DatingMarriageMiniApp />
       <CreativeAwardsMiniApp />
+      <LogisticsMiniApp />
       <ExpansionMiniApps />
       <section className="meagram-preview section-wrap" id="meagram">
         <div className="meagram-preview-copy">
