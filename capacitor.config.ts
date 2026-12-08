@@ -4,7 +4,6 @@ const config: CapacitorConfig = {
   appId: 'com.meaboko.coffee',
   appName: 'MEA BOKO',
   webDir: 'dist',
-  bundledWebRuntime: false,
   android: {
     allowMixedContent: false,
   },
