@@ -489,3 +489,21 @@ button:disabled{cursor:not-allowed}
 .training-note{margin:13px 0 0;color:#8b9287;font-size:9px;line-height:1.6}
 @media(max-width:850px){.training-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.training-feature{grid-template-columns:1fr;padding:22px}.training-grid{grid-template-columns:1fr}.training-footer{align-items:flex-start;flex-direction:column}.training-footer .button{width:100%;justify-content:center}.training-section .section-head{align-items:flex-start;flex-direction:column;gap:10px}}
+
+
+/* MEA BOKO Job Finder mini-app navigation identity */
+#job-finder{scroll-margin-top:24px}
+.job-finder-section .section-head:after{content:'JOB FINDER MINI APP';display:inline-block;padding:8px 11px;border:1px solid #dce5da;border-radius:4px;color:#41634b;font-size:9px;font-weight:800;letter-spacing:.13em}
+/* Dating & Marriage: adult-only concept preview */
+.dating-mini-section{background:#f7f4ef}
+.dating-adult-label{display:inline-block;padding:9px 12px;border:1px solid #d7b6a9;border-radius:4px;color:#8a3f36;font-size:10px;font-weight:900;letter-spacing:.16em;white-space:nowrap}
+.dating-safety-banner{display:grid;gap:6px;margin:20px 0;padding:18px 20px;border-left:4px solid #9b574c;border-radius:5px;background:#f1e7e2}
+.dating-safety-banner strong{color:#733d35;font-size:13px}
+.dating-safety-banner span{color:#765f59;font-size:11px;line-height:1.7}
+.dating-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.dating-feature-grid article{padding:22px;background:#fff;border:1px solid #e7e0d9;border-radius:8px}
+.dating-feature-grid article>span{font-size:23px}
+.dating-feature-grid h3{margin:13px 0 7px;color:#47352f;font:600 20px 'Playfair Display',serif}
+.dating-feature-grid p{margin:0;color:#776d67;font-size:11px;line-height:1.75}
+.dating-development-note{margin:15px 0 0;color:#80766f;font-size:10px;line-height:1.7}
+@media(max-width:700px){.dating-feature-grid{grid-template-columns:1fr}.dating-mini-section .section-head{align-items:flex-start;flex-direction:column;gap:10px}}
