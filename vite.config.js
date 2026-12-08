@@ -8,6 +8,14 @@ const isNativeBuild = process.env.CAPACITOR_BUILD === '1'
 export default defineConfig({
   plugins: [react()],
   base: isNativeBuild ? './' : '/COFDEE-MARKET-ETHIOPIA-/',
+  build: {
+    rollupOptions: {
+      input: {
+        main: 'index.html',
+        sellRent: 'sell-rent.html',
+      },
+    },
+  },
   server: {
     host: '0.0.0.0',
     port: 3000,
