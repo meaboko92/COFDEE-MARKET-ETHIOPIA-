@@ -4,11 +4,14 @@ import { supabase, isSupabaseConfigured } from '../lib/supabase';
 const CATEGORIES = [
   { id: 'all', label: 'All categories', icon: '✦' },
   { id: 'property', label: 'Houses & Property', icon: '⌂' },
+  { id: 'machinery', label: 'Machinery & Equipment', icon: '⚙' },
+  { id: 'vehicles', label: 'Vehicles', icon: '▰' },
   { id: 'housewares', label: 'Housewares', icon: '▦' },
   { id: 'furniture', label: 'Furniture', icon: '▤' },
   { id: 'electronics', label: 'Electronics', icon: '▣' },
   { id: 'office_goods', label: 'Office Goods', icon: '▧' },
   { id: 'small_appliances', label: 'Small Appliances', icon: '◉' },
+  { id: 'agriculture', label: 'Agriculture', icon: '♧' },
   { id: 'general_goods', label: 'General Goods', icon: '◇' },
 ];
 const money = (value, currency) => value == null || value === '' ? 'Price on request' : Number(value).toLocaleString() + ' ' + (currency || 'ETB');
