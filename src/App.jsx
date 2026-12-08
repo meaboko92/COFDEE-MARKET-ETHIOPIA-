@@ -300,6 +300,34 @@ export default function App() {
 
   return (
     <main className="site-shell">
+      <section className="mea-app-hub" id="app-hub">
+        <style>{`
+          .mea-app-hub{padding:28px clamp(18px,5vw,72px) 34px;background:linear-gradient(135deg,#071b49,#123c68);color:#fff}
+          .mea-hub-inner{max-width:1280px;margin:auto}.mea-hub-kicker{font-size:11px;letter-spacing:2px;color:#e5bd63;font-weight:800}
+          .mea-hub-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin:10px 0 22px}
+          .mea-hub-heading h2{font-size:clamp(25px,4vw,40px);margin:0;color:#fff}.mea-hub-heading p{margin:8px 0 0;color:#d5e0ef;max-width:620px}
+          .mea-hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+          .mea-hub-card{display:flex;flex-direction:column;gap:9px;min-height:132px;padding:17px;border:1px solid #ffffff35;border-radius:14px;background:#ffffff12;color:#fff;text-decoration:none;transition:transform .18s,background .18s}
+          .mea-hub-card:hover{transform:translateY(-3px);background:#ffffff20}.mea-hub-icon{font-size:25px}.mea-hub-card b{font-size:16px}.mea-hub-card small{color:#d5e0ef;line-height:1.45}
+          .mea-hub-card.is-planned{opacity:.78;border-style:dashed}.mea-hub-foot{margin:18px 0 0;color:#c8d6e8;font-size:12px}
+        `}</style>
+        <div className="mea-hub-inner">
+          <div className="mea-hub-kicker">MEA BOKO · ALL-IN-ONE PLATFORM</div>
+          <div className="mea-hub-heading"><div><h2>One platform. Every marketplace.</h2><p>Choose a MEA BOKO mini-app. Public visitors can explore available services; administration tools remain protected by account permissions.</p></div><a className="button button-gold" href="#marketplace">Explore public marketplace ↗</a></div>
+          <div className="mea-hub-grid">
+            <a className="mea-hub-card" href="#marketplace"><span className="mea-hub-icon">☕</span><b>Coffee Marketplace</b><small>Browse Ethiopian coffee listings, origins and supplier connections.</small></a>
+            <a className="mea-hub-card" href="#marketplace"><span className="mea-hub-icon">🌾</span><b>Agricultural Market</b><small>Open the current marketplace foundation for agricultural trade.</small></a>
+            <a className="mea-hub-card" href="#job-finder"><span className="mea-hub-icon">💼</span><b>Job Finder</b><small>Explore job-finding features and opportunities.</small></a>
+            <a className="mea-hub-card" href="/COFDEE-MARKET-ETHIOPIA-/mea-pay.html"><span className="mea-hub-icon">💳</span><b>MEA PAY</b><small>Payment information and service preview; transactions are not enabled here.</small></a>
+            <a className="mea-hub-card" href="/COFDEE-MARKET-ETHIOPIA-/b2b.html"><span className="mea-hub-icon">🤝</span><b>MEA BOKO B2B</b><small>Business-to-business services and trade connections.</small></a>
+            <a className="mea-hub-card" href="/COFDEE-MARKET-ETHIOPIA-/sell-rent.html"><span className="mea-hub-icon">🏬</span><b>Sell & Rent</b><small>Open the existing goods and services marketplace page.</small></a>
+            <a className="mea-hub-card is-planned" href="#app-hub" aria-label="MEAGRAM social app preview coming soon"><span className="mea-hub-icon">💬</span><b>MEAGRAM Social</b><small>Planned social, messaging and professional networking mini-app.</small></a>
+            <a className="mea-hub-card is-planned" href="#app-hub" aria-label="Mining mini-app preview coming soon"><span className="mea-hub-icon">⛏️</span><b>MEA BOKO Mining</b><small>Planned gems, minerals and industrial mining marketplace.</small></a>
+            <a className="mea-hub-card" href="#admin"><span className="mea-hub-icon">🧠</span><b>Unified AI Admin</b><small>Open the existing administration dashboard area; access requires authorization.</small></a>
+          </div>
+          <p className="mea-hub-foot">Preview status: links open existing pages or sections where available. Planned mini-apps are clearly marked and are not represented as live services.</p>
+        </div>
+      </section>
       <div className="announcement">ETHIOPIAN COFFEE · DOMESTIC & INTERNATIONAL MARKET</div>
       {isTelegramApp && <div className="announcement" role="status">TELEGRAM MINI APP · MEA BOKO MARKETPLACE</div>}
       <header className="topbar">
@@ -433,7 +461,7 @@ export default function App() {
       <PaymentMethodsPanel />
       <SupplierListingPanel origins={origins} />
       <ExecutiveDashboard />
-      <AdminPanel />
+      <div id="admin"><AdminPanel /></div>
 
       <section className="supplier-section" id="suppliers">
         <div className="supplier-copy"><p className="eyebrow">GROW WITH MEA BOKO</p><h2>Bring your coffee<br />to a wider market.</h2><p>Are you a farmer, producer, cooperative, supplier, broker, exporter, roaster or coffee business in any Ethiopian coffee-producing region? Apply to connect with domestic and international buyers.</p><div className="supplier-points"><span>✓ Domestic & export interest</span><span>✓ Green and roasted coffee</span><span>✓ Ethiopian coffee origins</span></div></div>
