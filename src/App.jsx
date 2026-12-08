@@ -14,6 +14,7 @@ import JobFinder from './JobFinder';
 import SuperAppHub from './SuperAppHub';
 import TrainingMiniApp from './TrainingMiniApp';
 import DatingMarriageMiniApp from './DatingMarriageMiniApp';
+import CreativeAwardsMiniApp from './CreativeAwardsMiniApp';
 
 const productLabels = {
   green_beans: 'Green coffee beans',
@@ -434,6 +435,7 @@ export default function App() {
       <JobFinder />
       <TrainingMiniApp />
       <DatingMarriageMiniApp />
+      <CreativeAwardsMiniApp />
       <section className="meagram-preview section-wrap" id="meagram">
         <div className="meagram-preview-copy">
           <p className="eyebrow">MEA BOKO SOCIAL & PROFESSIONAL NETWORK</p>
