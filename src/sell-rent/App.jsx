@@ -1,3 +1,4 @@
+// Shared interface with category-scoped entry points for MEA BOKO mini-apps.
 import { useEffect, useMemo, useState } from 'react';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 
@@ -9,13 +10,38 @@ const CATEGORIES = [
   { id: 'electronics', label: 'Electronics', icon: '▣' },
   { id: 'office_goods', label: 'Office Goods', icon: '▧' },
   { id: 'small_appliances', label: 'Small Appliances', icon: '◉' },
-  { id: 'agriculture', label: 'Agriculture', icon: '♧' },
   { id: 'general_goods', label: 'General Goods', icon: '◇' },
+  { id: 'excavators', label: 'Excavators', icon: '⚒' },
+  { id: 'loaders', label: 'Loaders', icon: '⚒' },
+  { id: 'bulldozers', label: 'Bulldozers', icon: '⚒' },
+  { id: 'graders_rollers', label: 'Graders & Rollers', icon: '⚒' },
+  { id: 'heavy_trucks', label: 'Heavy Trucks', icon: '▰' },
+  { id: 'trucks', label: 'Trucks', icon: '▰' },
+  { id: 'tractors', label: 'Tractors', icon: '♧' },
+  { id: 'construction_tools', label: 'Construction Tools', icon: '⚒' },
+  { id: 'cars', label: 'Cars', icon: '▣' },
+  { id: 'luxury_cars', label: 'Luxury Cars', icon: '◆' },
+  { id: 'buses', label: 'Buses', icon: '▰' },
+  { id: 'motorcycles', label: 'Motorcycles', icon: '◈' },
+  { id: 'electric_vehicles', label: 'Electric Vehicles', icon: '⚡' },
+  { id: 'houses', label: 'Houses', icon: '⌂' },
+  { id: 'apartments', label: 'Apartments', icon: '⌂' },
+  { id: 'land', label: 'Land & Plots', icon: '▧' },
+  { id: 'commercial_property', label: 'Commercial Property', icon: '▦' },
+  { id: 'warehouses', label: 'Warehouses', icon: '▥' },
 ];
+const APP_SCOPES = {
+  all: { name: 'SELL & RENT', eyebrow: "ETHIOPIA'S EVERYDAY MARKETPLACE", description: 'Discover homes, household essentials and everyday goods. Buy, sell, rent or lease — all in one trusted place.', ids: null },
+  machinery: { name: 'MACHINERY', eyebrow: 'HEAVY EQUIPMENT MARKETPLACE', description: 'Buy, sell or rent excavators, loaders, graders, bulldozers, tractors, heavy trucks and construction equipment.', ids: ['excavators','loaders','bulldozers','graders_rollers','heavy_trucks','tractors','construction_tools'] },
+  vehicles: { name: 'VEHICLES', eyebrow: 'VEHICLE MARKETPLACE', description: 'Explore new and used cars, Lexus and other luxury vehicles, buses, motorcycles and electric vehicles for sale or rent.', ids: ['cars','luxury_cars','trucks','buses','motorcycles','electric_vehicles'] },
+  property: { name: 'REAL ESTATE', eyebrow: 'PROPERTY MARKETPLACE', description: 'Discover houses, apartments, land, offices, commercial property and warehouses for sale, rent or lease.', ids: ['property','houses','apartments','land','commercial_property','warehouses'] },
+};
 const money = (value, currency) => value == null || value === '' ? 'Price on request' : Number(value).toLocaleString() + ' ' + (currency || 'ETB');
 const CENTRAL_AI_WEBHOOK = 'https://hook.eu1.make.com/ruvfr2sbm1g2vsjpyum2iu3dx6gp8ywr';
 
-export default function SellRentApp() {
+export default function SellRentApp({ appType = 'all' }) {
+  const scope = APP_SCOPES[appType] || APP_SCOPES.all;
+  const APP_CATEGORIES = CATEGORIES.filter(c => c.id === 'all' || !scope.ids || scope.ids.includes(c.id));
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
   const [listings, setListings] = useState([]);
@@ -67,9 +93,9 @@ export default function SellRentApp() {
     return listings.filter((item) => {
       const allowed = item.status === 'approved' || (user && item.owner_id === user.id);
       const matchText = !q || [item.title, item.description, item.city, item.region, item.category].some(v => String(v || '').toLowerCase().includes(q));
-      return allowed && matchText && (category === 'all' || item.category === category) && (type === 'all' || item.listing_type === type);
+      return allowed && (!scope.ids || scope.ids.includes(item.category)) && matchText && (category === 'all' || item.category === category) && (type === 'all' || item.listing_type === type);
     });
-  }, [listings, search, category, type, user]);
+  }, [listings, search, category, type, user, scope]);
 
   async function signIn(event) {
     event.preventDefault(); setBusy(true); setError(''); setNotice('');
@@ -166,7 +192,7 @@ export default function SellRentApp() {
   return (
     <div className="sr-app">
       <header className="sr-header">
-        <a className="sr-brand" href="./b2b.html"><span className="sr-mark">MB</span><span>MEA BOKO<small>SELL & RENT</small></span></a>
+        <a className="sr-brand" href="./b2b.html"><span className="sr-mark">MB</span><span>MEA BOKO<small>{scope.name}</small></span></a>
         <nav>
           <button className={view === 'browse' ? 'active' : ''} onClick={() => setView('browse')}>Explore</button>
           <button className={view === 'post' ? 'active' : ''} onClick={() => setView('post')}>Post a listing</button>
@@ -182,7 +208,7 @@ export default function SellRentApp() {
       <main>
         <section className="sr-hero">
           <div className="sr-hero-copy">
-            <span className="sr-eyebrow">ETHIOPIA'S EVERYDAY MARKETPLACE</span>
+            <span className="sr-eyebrow">{scope.eyebrow}</span>
             <h1>Find it. Own it.<br/><em>Or rent it.</em></h1>
             <p>Discover homes, household essentials and everyday goods. Buy, sell, rent or lease — all in one trusted place.</p>
             <div className="sr-hero-actions">
@@ -203,12 +229,12 @@ export default function SellRentApp() {
         {view === 'browse' && <section id="sr-market" className="sr-market">
           <div className="sr-section-head"><div><span className="sr-eyebrow">THE MARKETPLACE</span><h2>Explore what's available</h2></div><span className="sr-count">{visible.length} listings</span></div>
           <div className="sr-search-row">
-            <label className="sr-search">⌕ <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search homes, furniture, electronics..." /></label>
+            <label className="sr-search">⌕ <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search listings in this marketplace..." /></label>
             <select value={type} onChange={e => setType(e.target.value)}><option value="all">All offers</option><option value="sale">For sale</option><option value="rent">For rent</option><option value="lease">For lease</option></select>
           </div>
-          <div className="sr-categories">{CATEGORIES.map(c => <button key={c.id} className={category === c.id ? 'chosen' : ''} onClick={() => setCategory(c.id)}><span>{c.icon}</span>{c.label}</button>)}</div>
+          <div className="sr-categories">{APP_CATEGORIES.map(c => <button key={c.id} className={category === c.id ? 'chosen' : ''} onClick={() => setCategory(c.id)}><span>{c.icon}</span>{c.label}</button>)}</div>
           {loading ? <div className="sr-empty">Loading marketplace…</div> : visible.filter(x => x.status === 'approved').length === 0 ? <div className="sr-empty"><b>No public listings yet</b><p>Be among the first to publish an item. New listings are reviewed before appearing here.</p><button className="sr-solid" onClick={() => setView('post')}>Post a listing</button></div> : <div className="sr-grid">{visible.filter(x => x.status === 'approved').map(item => <article className="sr-card" key={item.id}>
-            <div className="sr-card-image">{item.image_url ? <img src={item.image_url} alt={item.title} onError={e => { e.currentTarget.style.display = 'none'; }} /> : <span>{CATEGORIES.find(c => c.id === item.category)?.icon || '◇'}</span>}<b>{item.listing_type}</b></div>
+            <div className="sr-card-image">{item.image_url ? <img src={item.image_url} alt={item.title} onError={e => { e.currentTarget.style.display = 'none'; }} /> : <span>{APP_CATEGORIES.find(c => c.id === item.category)?.icon || '◇'}</span>}<b>{item.listing_type}</b></div>
             <div className="sr-card-body"><small>{CATEGORIES.find(c => c.id === item.category)?.label || item.category}</small><h3>{item.title}</h3><p>{[item.city,item.region].filter(Boolean).join(', ') || 'Ethiopia'}</p><strong>{money(item.price,item.currency)}{item.listing_type !== 'sale' && item.rent_period ? <small> / {item.rent_period}</small> : null}</strong><button className="sr-card-link" onClick={() => setSelected(item)}>View details & enquire <span>→</span></button></div>
           </article>)}</div>}
         </section>}
@@ -217,7 +243,7 @@ export default function SellRentApp() {
           {!user ? <div className="sr-empty"><b>Sign in to post a listing</b><p>Your seller account is protected by MEA BOKO authentication.</p><button className="sr-solid" onClick={() => setView('account')}>Sign in or register</button></div> : <form className="sr-form" onSubmit={submitListing}>
             <div className="sr-form-grid">
               <label>Listing title<input name="title" minLength="5" maxLength="140" required placeholder="e.g. Two-bedroom apartment in Addis Ababa"/></label>
-              <label>Category<select name="category" required>{CATEGORIES.filter(c => c.id !== 'all').map(c => <option value={c.id} key={c.id}>{c.label}</option>)}</select></label>
+              <label>Category<select name="category" required>{APP_CATEGORIES.filter(c => c.id !== 'all').map(c => <option value={c.id} key={c.id}>{c.label}</option>)}</select></label>
               <label>Offer type<select name="listing_type"><option value="sale">Sell</option><option value="rent">Rent</option><option value="lease">Lease</option></select></label>
               <label>Price<input name="price" type="number" min="0" step="0.01" placeholder="Leave blank for price on request"/></label>
               <label>Currency<select name="currency"><option>ETB</option><option>USD</option></select></label>
@@ -251,7 +277,7 @@ export default function SellRentApp() {
         </section>}
       </main>
 
-      <footer className="sr-footer"><div className="sr-brand"><span className="sr-mark">MB</span><span>MEA BOKO<small>SELL & RENT</small></span></div><p>Connecting Ethiopia with everyday opportunities.</p><small>© {new Date().getFullYear()} MEA BOKO. Marketplace inquiries are subject to seller verification and administrator review.</small><a href="./">Return to MEA BOKO Coffee</a></footer>
+      <footer className="sr-footer"><div className="sr-brand"><span className="sr-mark">MB</span><span>MEA BOKO<small>{scope.name}</small></span></div><p>Connecting Ethiopia with everyday opportunities.</p><small>© {new Date().getFullYear()} MEA BOKO. Marketplace inquiries are subject to seller verification and administrator review.</small><a href="./">Return to MEA BOKO Coffee</a></footer>
 
       {selected && <div className="sr-modal-backdrop" onClick={() => setSelected(null)}><div className="sr-modal" onClick={e => e.stopPropagation()}><button className="sr-modal-close" onClick={() => setSelected(null)}>×</button><span className="sr-eyebrow">LISTING DETAILS</span><h2>{selected.title}</h2><p>{selected.description}</p><strong>{money(selected.price,selected.currency)}</strong><p>{[selected.city,selected.region].filter(Boolean).join(', ') || 'Ethiopia'} · {selected.listing_type}</p><form className="sr-auth-form" onSubmit={submitInquiry}><h3>Contact about this listing</h3><label>Your name<input name="name" required defaultValue={profile?.full_name || ''}/></label><label>Email<input name="email" type="email" required defaultValue={user?.email || ''}/></label><label>Phone (optional)<input name="phone" type="tel"/></label><label>Message<textarea name="message" required minLength="5" rows="4" placeholder="I am interested in this listing…"/></label><button className="sr-solid" disabled={busy}>{busy ? 'Sending…' : 'Send inquiry'}</button></form></div></div>}
     </div>
