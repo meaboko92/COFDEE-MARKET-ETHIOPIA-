@@ -14,6 +14,7 @@ export default defineConfig({
         main: 'index.html',
         sellRent: 'sell-rent.html',
         mining: 'mining.html',
+        faith: 'faith.html',
       },
     },
   },
