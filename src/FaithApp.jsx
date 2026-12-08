@@ -44,13 +44,16 @@ export default function FaithApp() {
   const [activeGroup, setActiveGroup] = useState('All');
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState(null);
-  const allItems = [...communities, ...programs];
-  const visibleItems = useMemo(() => allItems.filter(item => {
-    const matchesGroup = activeGroup === 'All' || item.group === activeGroup;
+  const matchesSearch = item => {
     const term = search.trim().toLowerCase();
-    const matchesSearch = !term || [item.title, item.description, item.group, ...(item.tags || [])].join(' ').toLowerCase().includes(term);
-    return matchesGroup && matchesSearch;
-  }), [activeGroup, search]);
+    return !term || [item.title, item.description, item.group, ...(item.tags || [])].join(' ').toLowerCase().includes(term);
+  };
+  const visibleCommunities = useMemo(() => communities.filter(item =>
+    (activeGroup === 'All' || activeGroup === 'Faith communities') && matchesSearch(item)
+  ), [activeGroup, search]);
+  const visiblePrograms = useMemo(() => programs.filter(item =>
+    (activeGroup === 'All' || item.group === activeGroup) && matchesSearch(item)
+  ), [activeGroup, search]);
 
   return <div className="faith-shell">
     <header className="faith-header">
@@ -101,8 +104,8 @@ export default function FaithApp() {
           <div className="faith-filters" aria-label="Filter sections">{groups.map(group => <button key={group} className={activeGroup === group ? 'active' : ''} onClick={() => setActiveGroup(group)}>{group}</button>)}</div>
         </div>
         <div className="faith-grid" aria-live="polite">
-          {visibleItems.filter(item => item.group === 'Faith communities' || activeGroup !== 'All').map(item => <Card key={item.id} item={item} onOpen={setSelected}/>)}
-          {visibleItems.length === 0 && <p className="faith-empty">No matching sections. Try another search.</p>}
+          {visibleCommunities.map(item => <Card key={item.id} item={item} onOpen={setSelected}/>)}
+          {visibleCommunities.length === 0 && <p className="faith-empty">No community sections match this filter. Choose “All” or “Faith communities” to browse them.</p>}
         </div>
       </section>
 
@@ -111,7 +114,8 @@ export default function FaithApp() {
           <div><span className="faith-kicker">LEARN · PRACTICE · PARTICIPATE</span><h2>Programs & experiences</h2><p>Shared services that support education, wellbeing, creativity and community participation.</p></div>
         </div>
         <div className="faith-program-grid">
-          {programs.map(item => <Card key={item.id} item={item} onOpen={setSelected}/>)}
+          {visiblePrograms.map(item => <Card key={item.id} item={item} onOpen={setSelected}/>)}
+          {visiblePrograms.length === 0 && <p className="faith-empty">No programs match this filter. Choose “All” to browse every program.</p>}
         </div>
       </section>
 
