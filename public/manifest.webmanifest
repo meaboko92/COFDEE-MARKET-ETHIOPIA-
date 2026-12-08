@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "MEA BOKO Coffee Ethiopia",
+  "short_name": "MEA BOKO",
+  "description": "Ethiopian coffee marketplace connecting producers, suppliers, exporters and buyers.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F2F5F8",
+  "theme_color": "#071B49",
+  "categories": ["business", "shopping"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
