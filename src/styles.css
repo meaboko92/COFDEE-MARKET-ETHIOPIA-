@@ -462,3 +462,30 @@ button:disabled{cursor:not-allowed}
 .meagram-preview-art b{font:700 clamp(30px,4vw,45px)/1.05 'Playfair Display',serif}
 .meagram-preview-art small{font-size:9px;letter-spacing:.18em;color:#c7d4c7}
 @media(max-width:760px){.super-app-hub{padding:18px 18px 22px}.super-app-hub-grid{grid-template-columns:1fr}.super-app-tile{grid-template-columns:auto 1fr auto}.super-app-tile-action{grid-column:auto}.super-app-hub-heading{align-items:flex-start;flex-direction:column;gap:4px}.meagram-preview{grid-template-columns:1fr;gap:22px}.meagram-preview-art{min-height:190px}.topbar nav{gap:12px;overflow-x:auto;justify-content:flex-start}.topbar nav a{white-space:nowrap}}
+\n
+/* MEA BOKO General Training mini app */
+.training-section{background:#f8f7f1}
+.training-mark{display:inline-block;padding:9px 12px;border:1px solid #dfd6bd;border-radius:4px;color:#876b32;font-size:9px;font-weight:800;letter-spacing:.16em;white-space:nowrap}
+.training-feature{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center;margin:22px 0;padding:27px 30px;border-radius:9px;background:linear-gradient(120deg,#071b49,#17452f);color:#fff}
+.training-feature-kicker{color:#e0bb65;font-size:9px;font-weight:800;letter-spacing:.16em}
+.training-feature h3{max-width:510px;margin:10px 0 0;font:600 clamp(25px,3vw,36px)/1.15 'Playfair Display',serif}
+.training-feature>p{margin:0;color:#dce5e1;font-size:12px;line-height:1.8}
+.training-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.training-card{display:flex;flex-direction:column;min-width:0;padding:21px;background:#fff;border:1px solid #e6e2d7;border-radius:8px}
+.training-card-top{display:flex;align-items:center;justify-content:space-between}
+.training-card-top>span{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:#f0f3eb;font-size:22px}
+.training-card-top small{color:#9a7b3e;font-size:9px;font-weight:800;letter-spacing:.12em}
+.training-card h3{margin:17px 0 8px;color:#173e2b;font:600 21px 'Playfair Display',serif}
+.training-card>p{margin:0;color:#687568;font-size:11px;line-height:1.75}
+.training-card ul{display:grid;gap:8px;margin:17px 0 20px;padding:0;list-style:none}
+.training-card li{position:relative;padding-left:15px;color:#48594c;font-size:10px;line-height:1.5}
+.training-card li:before{content:'✓';position:absolute;left:0;color:#9a7b3e;font-weight:800}
+.training-card .text-link{margin-top:auto;font-size:11px}
+.training-footer{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:18px;padding:19px 21px;background:#edf1e8;border-radius:8px}
+.training-footer>div{display:grid;gap:5px}
+.training-footer strong{color:#173e2b;font-size:13px}
+.training-footer span{color:#6d7a6e;font-size:10px;line-height:1.6}
+.training-footer .button{white-space:nowrap}
+.training-note{margin:13px 0 0;color:#8b9287;font-size:9px;line-height:1.6}
+@media(max-width:850px){.training-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.training-feature{grid-template-columns:1fr;padding:22px}.training-grid{grid-template-columns:1fr}.training-footer{align-items:flex-start;flex-direction:column}.training-footer .button{width:100%;justify-content:center}.training-section .section-head{align-items:flex-start;flex-direction:column;gap:10px}}
