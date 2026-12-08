@@ -1,0 +1,28 @@
+const destinations = [
+  { icon: '🛒', title: 'Marketplace', detail: 'Buy, sell, rent and lease', href: '#marketplace', action: 'Explore market' },
+  { icon: '💼', title: 'Job Finder', detail: 'Find work and recruit talent', href: '#job-finder', action: 'Explore jobs' },
+  { icon: '🤝', title: 'MEAGRAM', detail: 'Professional and community network', href: '#meagram', action: 'Preview network', upcoming: true },
+];
+
+export default function SuperAppHub() {
+  return (
+    <section className="super-app-hub" aria-label="MEA BOKO app services">
+      <div className="super-app-hub-heading">
+        <span>ONE ACCOUNT · CONNECTED SERVICES</span>
+        <strong>Explore MEA BOKO</strong>
+      </div>
+      <div className="super-app-hub-grid">
+        {destinations.map((item) => (
+          <a className="super-app-tile" href={item.href} key={item.title}>
+            <span className="super-app-tile-icon" aria-hidden="true">{item.icon}</span>
+            <span className="super-app-tile-copy">
+              <strong>{item.title}{item.upcoming && <small className="super-app-status">In development</small>}</strong>
+              <small>{item.detail}</small>
+            </span>
+            <span className="super-app-tile-action">{item.action} ↗</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
