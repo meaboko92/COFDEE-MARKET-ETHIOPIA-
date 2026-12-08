@@ -11,6 +11,7 @@ import CoffeeShowroom from './CoffeeShowroom';
 import ExporterDirectory from './ExporterDirectory';
 import CustomerVerificationPanel from './CustomerVerificationPanel';
 import JobFinder from './JobFinder';
+import WorldProductFinder from './WorldProductFinder';
 
 const productLabels = {
   green_beans: 'Green coffee beans',
@@ -332,7 +333,7 @@ export default function App() {
       {isTelegramApp && <div className="announcement" role="status">TELEGRAM MINI APP · MEA BOKO MARKETPLACE</div>}
       <header className="topbar">
         <a className="brand" href="#home" aria-label="MEA BOKO home"><span className="brand-mark">MB</span><span><b>MEA BOKO</b><small>COFFEE ETHIOPIA</small></span></a>
-        <nav><a href="#about">About us</a><a href="#marketplace">Marketplace</a><a href="#customer-inquiry">Contact</a><a href="#exporters">Exporters</a><a href="#showroom">Showroom</a><a href="#suppliers">For suppliers</a><a href="#verification">Verification</a><a href="#job-finder">Job Finder</a></nav>
+        <nav><a href="#about">About us</a><a href="#marketplace">Marketplace</a><a href="#customer-inquiry">Contact</a><a href="#exporters">Exporters</a><a href="#world-product-finder">World Finder</a><a href="#showroom">Showroom</a><a href="#suppliers">For suppliers</a><a href="#verification">Verification</a><a href="#job-finder">Job Finder</a></nav>
         <a className="nav-cta" href="#suppliers">Join the market <span>↗</span></a>
       </header>
 
@@ -400,6 +401,8 @@ export default function App() {
       </section>
 
       <ExporterDirectory />
+
+      <WorldProductFinder />
 
       <CoffeeShowroom />
 
