@@ -1,10 +1,13 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// GitHub Pages serves this repository under /COFDEE-MARKET-ETHIOPIA-/.
+// GitHub Pages uses a repository subpath; Capacitor apps load from their local
+// WebView root, so native builds must use a relative asset base.
+const isNativeBuild = process.env.CAPACITOR_BUILD === '1'
+
 export default defineConfig({
   plugins: [react()],
-  base: '/COFDEE-MARKET-ETHIOPIA-/',
+  base: isNativeBuild ? './' : '/COFDEE-MARKET-ETHIOPIA-/',
   server: {
     host: '0.0.0.0',
     port: 3000,
