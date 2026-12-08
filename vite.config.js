@@ -13,6 +13,9 @@ export default defineConfig({
       input: {
         main: 'index.html',
         sellRent: 'sell-rent.html',
+        machinery: 'machinery.html',
+        vehicles: 'vehicles.html',
+        realEstate: 'real-estate.html',
         mining: 'mining.html',
       },
     },
