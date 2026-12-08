@@ -6,7 +6,7 @@ const destinations = [
   { icon: '💍', title: 'Dating & Marriage', detail: 'Adults-only service · 18+', href: '#dating-marriage', action: 'View safety preview', upcoming: true },
   { icon: '🤝', title: 'MEAGRAM', detail: 'Professional and community network', href: '#meagram', action: 'Preview network', upcoming: true },
   { icon: '🚚', title: 'Logistics', detail: 'Transport, freight and warehousing', href: '#logistics-miniapp', action: 'Explore services', upcoming: true },
-  { icon: '📦', title: 'Tender & Procurement', detail: 'Sourcing and supplier quotations', href: '#procurement', action: 'View roadmap', upcoming: true },
+  { icon: '📦', title: 'Tender & Procurement', detail: 'Sourcing and supplier quotations', href: '#procurement-miniapp', action: 'Explore services', upcoming: true },
   { icon: '🏢', title: 'Business Services', detail: 'Consulting and brokerage directory', href: '#business-services', action: 'View roadmap', upcoming: true },
   { icon: '🧭', title: 'Tourism & Travel', detail: 'Destinations, hotels and guides', href: '#tourism', action: 'View roadmap', upcoming: true },
   { icon: '💻', title: 'Freelance & Skills', detail: 'Projects and professional portfolios', href: '#freelance', action: 'View roadmap', upcoming: true },
