@@ -92,7 +92,8 @@ export default function SellRentApp() {
     event.preventDefault();
     if (!user) { setError('Please sign in before submitting a listing.'); setView('account'); return; }
     setBusy(true); setError(''); setNotice('');
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const listing = {
       owner_id: user.id,
       title: String(form.get('title') || '').trim(),
@@ -111,7 +112,7 @@ export default function SellRentApp() {
     setBusy(false);
     if (insertError) setError(insertError.message);
     else {
-      event.currentTarget.reset();
+      formElement.reset();
       setNotice('Your listing was submitted for MEA BOKO review. It will appear publicly after approval.');
       setView('mine'); await loadListings(user);
     }
