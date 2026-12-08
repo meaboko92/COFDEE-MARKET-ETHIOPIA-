@@ -9,13 +9,13 @@ const CATEGORIES = [
   { id: 'electronics', label: 'Electronics', icon: '▣' },
   { id: 'office_goods', label: 'Office Goods', icon: '▧' },
   { id: 'small_appliances', label: 'Small Appliances', icon: '◉' },
-  { id: 'agriculture', label: 'Agriculture', icon: '♧' },
   { id: 'general_goods', label: 'General Goods', icon: '◇' },
   { id: 'excavators', label: 'Excavators', icon: '⚒' },
   { id: 'loaders', label: 'Loaders', icon: '⚒' },
   { id: 'bulldozers', label: 'Bulldozers', icon: '⚒' },
   { id: 'graders_rollers', label: 'Graders & Rollers', icon: '⚒' },
   { id: 'heavy_trucks', label: 'Heavy Trucks', icon: '▰' },
+  { id: 'trucks', label: 'Trucks', icon: '▰' },
   { id: 'tractors', label: 'Tractors', icon: '♧' },
   { id: 'construction_tools', label: 'Construction Tools', icon: '⚒' },
   { id: 'cars', label: 'Cars', icon: '▣' },
@@ -32,8 +32,8 @@ const CATEGORIES = [
 const APP_SCOPES = {
   all: { name: 'SELL & RENT', eyebrow: "ETHIOPIA'S EVERYDAY MARKETPLACE", description: 'Discover homes, household essentials and everyday goods. Buy, sell, rent or lease — all in one trusted place.', ids: null },
   machinery: { name: 'MACHINERY', eyebrow: 'HEAVY EQUIPMENT MARKETPLACE', description: 'Buy, sell or rent excavators, loaders, graders, bulldozers, tractors, heavy trucks and construction equipment.', ids: ['excavators','loaders','bulldozers','graders_rollers','heavy_trucks','tractors','construction_tools'] },
-  vehicles: { name: 'VEHICLES', eyebrow: 'VEHICLE MARKETPLACE', description: 'Explore new and used cars, Lexus and other luxury vehicles, buses, motorcycles and electric vehicles for sale or rent.', ids: ['cars','luxury_cars','heavy_trucks','buses','motorcycles','electric_vehicles'] },
-  property: { name: 'REAL ESTATE', eyebrow: 'PROPERTY MARKETPLACE', description: 'Discover houses, apartments, land, offices, commercial property and warehouses for sale, rent or lease.', ids: ['houses','apartments','land','commercial_property','warehouses'] },
+  vehicles: { name: 'VEHICLES', eyebrow: 'VEHICLE MARKETPLACE', description: 'Explore new and used cars, Lexus and other luxury vehicles, buses, motorcycles and electric vehicles for sale or rent.', ids: ['cars','luxury_cars','trucks','buses','motorcycles','electric_vehicles'] },
+  property: { name: 'REAL ESTATE', eyebrow: 'PROPERTY MARKETPLACE', description: 'Discover houses, apartments, land, offices, commercial property and warehouses for sale, rent or lease.', ids: ['property','houses','apartments','land','commercial_property','warehouses'] },
 };
 const money = (value, currency) => value == null || value === '' ? 'Price on request' : Number(value).toLocaleString() + ' ' + (currency || 'ETB');
 const CENTRAL_AI_WEBHOOK = 'https://hook.eu1.make.com/ruvfr2sbm1g2vsjpyum2iu3dx6gp8ywr';
