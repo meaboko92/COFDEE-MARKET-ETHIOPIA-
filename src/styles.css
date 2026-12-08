@@ -435,3 +435,33 @@ button:disabled{cursor:not-allowed}
 .job-card-bottom .button{white-space:nowrap}
 @media(max-width:760px){.job-search-controls{grid-template-columns:1fr 1fr}.job-listings-grid{grid-template-columns:1fr}.job-finder-intro{align-items:flex-start;flex-direction:column;gap:5px}}
 @media(max-width:520px){.job-search-controls{grid-template-columns:1fr}.job-form{padding:16px}.job-card{padding:17px}.job-finder-section .section-head{align-items:flex-start;flex-direction:column}}
+
+
+.world-finder{background:#f2f6ef;border-top:1px solid #e1e9df;border-bottom:1px solid #e1e9df}
+.world-finder-actions{display:flex;gap:9px;flex-wrap:wrap}
+.world-finder-actions .button{font-size:10px}
+.world-finder-note{display:grid;gap:5px;padding:15px 17px;margin:0 0 17px;background:#e6eee4;border:1px solid #d7e3d5;border-radius:6px;color:#355b43;font-size:12px}
+.world-finder-note span{color:#65796a;line-height:1.6}
+.world-finder-filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:18px}
+.world-finder-filters select{font:12px 'DM Sans',sans-serif;color:#203c2d;background:#fff;border:1px solid #dce4da;border-radius:4px;padding:13px}
+.world-finder-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:stretch}
+.world-finder-map{position:relative;min-height:390px;background:#dce8df;border:1px solid #d5e0d5;border-radius:7px;overflow:hidden}
+.world-finder-map iframe{width:100%;height:390px;border:0;display:block}
+.world-map-caption{position:absolute;left:12px;right:12px;bottom:12px;display:grid;gap:3px;padding:11px 13px;background:#fffF;border:1px solid #e3e9e1;border-radius:5px;box-shadow:0 4px 18px #173b2415}
+.world-map-caption b{font-size:12px;color:#1c432e}.world-map-caption span{font-size:10px;color:#728074}
+.world-map-empty{min-height:390px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;color:#58715e}
+.world-map-empty>span{font-size:46px;margin-bottom:12px}.world-map-empty b{font:600 23px 'Playfair Display',serif;color:#1b432d}
+.world-map-empty p{max-width:340px;font-size:12px;line-height:1.7;color:#6f8072}
+.world-finder-results{background:#fff;border:1px solid #dce5db;border-radius:7px;overflow:hidden;max-height:470px;display:flex;flex-direction:column}
+.world-results-head{display:flex;justify-content:space-between;gap:10px;padding:15px 16px;border-bottom:1px solid #e8eee6;font-size:12px;color:#244832}
+.world-results-head span{font-size:10px;color:#879388}
+.world-product-row{display:grid;gap:5px;text-align:left;padding:13px 16px;background:#fff;border:0;border-bottom:1px solid #edf1eb;cursor:pointer;color:#234632}
+.world-product-row:hover,.world-product-row.active{background:#f1f6ef}
+.world-product-row b{font:600 16px 'Playfair Display',serif}
+.world-product-row>span:not(.world-product-category){font-size:11px;color:#758477}
+.world-product-category{font-size:9px;font-weight:800;letter-spacing:.1em;color:#9b7439;text-transform:uppercase}
+.world-product-row small{font-size:9px;letter-spacing:.06em;color:#8a968b}
+.world-finder-empty{padding:20px;color:#748276;font-size:12px;line-height:1.7}
+.world-finder-foot{font-size:10px;line-height:1.7;color:#738074;margin:14px 0 0}
+@media(max-width:760px){.world-finder-layout{grid-template-columns:1fr}.world-finder-results{max-height:350px}.world-finder-map,.world-finder-map iframe,.world-map-empty{min-height:300px;height:300px}.world-finder-filters{grid-template-columns:1fr 1fr}.world-finder-filters .search-box{grid-column:span 2}.world-finder-actions{margin-top:15px}}
+@media(max-width:480px){.world-finder-filters{grid-template-columns:1fr}.world-finder-filters .search-box{grid-column:auto}.world-finder-actions .button{flex:1}.world-finder-actions .button-dark{white-space:nowrap}}
