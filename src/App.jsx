@@ -432,6 +432,8 @@ export default function App() {
       </section>
 
       <JobFinder />
+      <TrainingMiniApp />
+      <DatingMarriageMiniApp />
       <section className="meagram-preview section-wrap" id="meagram">
         <div className="meagram-preview-copy">
           <p className="eyebrow">MEA BOKO SOCIAL & PROFESSIONAL NETWORK</p>
