@@ -13,6 +13,7 @@ import CustomerVerificationPanel from './CustomerVerificationPanel';
 import JobFinder from './JobFinder';
 import SuperAppHub from './SuperAppHub';
 import TrainingMiniApp from './TrainingMiniApp';
+import DatingMarriageMiniApp from './DatingMarriageMiniApp';
 
 const productLabels = {
   green_beans: 'Green coffee beans',
