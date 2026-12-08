@@ -11,6 +11,13 @@ import CoffeeShowroom from './CoffeeShowroom';
 import ExporterDirectory from './ExporterDirectory';
 import CustomerVerificationPanel from './CustomerVerificationPanel';
 import JobFinder from './JobFinder';
+import SuperAppHub from './SuperAppHub';
+import TrainingMiniApp from './TrainingMiniApp';
+import DatingMarriageMiniApp from './DatingMarriageMiniApp';
+import CreativeAwardsMiniApp from './CreativeAwardsMiniApp';
+import ExpansionMiniApps from './ExpansionMiniApps';
+import LogisticsMiniApp from './LogisticsMiniApp';
+import ProcurementMiniApp from './ProcurementMiniApp';
 
 const productLabels = {
   green_beans: 'Green coffee beans',
@@ -332,9 +339,10 @@ export default function App() {
       {isTelegramApp && <div className="announcement" role="status">TELEGRAM MINI APP · MEA BOKO MARKETPLACE</div>}
       <header className="topbar">
         <a className="brand" href="#home" aria-label="MEA BOKO home"><span className="brand-mark">MB</span><span><b>MEA BOKO</b><small>COFFEE ETHIOPIA</small></span></a>
-        <nav><a href="#about">About us</a><a href="#marketplace">Marketplace</a><a href="#customer-inquiry">Contact</a><a href="#exporters">Exporters</a><a href="#showroom">Showroom</a><a href="#suppliers">For suppliers</a><a href="#verification">Verification</a><a href="#job-finder">Job Finder</a></nav>
+        <nav aria-label="Main navigation"><a href="#about">About</a><a href="#marketplace">Marketplace</a><a href="#job-finder">Jobs</a><a href="#meagram">MEAGRAM</a><a href="#customer-inquiry">Contact</a><a href="#suppliers">Suppliers</a></nav>
         <a className="nav-cta" href="#suppliers">Join the market <span>↗</span></a>
       </header>
+      <SuperAppHub />
 
       <section className="hero" id="home">
         <div className="hero-copy">
@@ -456,6 +464,24 @@ export default function App() {
       </section>
 
       <JobFinder />
+      <TrainingMiniApp />
+      <DatingMarriageMiniApp />
+      <CreativeAwardsMiniApp />
+      <LogisticsMiniApp />
+      <ProcurementMiniApp />
+      <ExpansionMiniApps />
+      <section className="meagram-preview section-wrap" id="meagram">
+        <div className="meagram-preview-copy">
+          <p className="eyebrow">MEA BOKO SOCIAL & PROFESSIONAL NETWORK</p>
+          <h2>Meet people. Share ideas. Grow together.</h2>
+          <p>MEAGRAM will bring professional profiles, business networking, community discussions and messaging into the MEA BOKO Super App.</p>
+          <div className="meagram-feature-list"><span>Professional profiles</span><span>Business and community pages</span><span>Posts and discussions</span><span>Private, permission-based messaging</span></div>
+          <span className="meagram-launch-label">MEAGRAM · FOUNDATION IN DEVELOPMENT</span>
+        </div>
+        <div className="meagram-preview-art" aria-hidden="true"><span>MB</span><b>Connect<br/>with purpose.</b><small>MEA BOKO · MEAGRAM</small></div>
+      </section>
+
+
       <AccountPanel />
       <PaymentAvailability />
       <PaymentMethodsPanel />
