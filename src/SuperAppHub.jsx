@@ -1,6 +1,7 @@
 const destinations = [
   { icon: '🛒', title: 'Marketplace', detail: 'Buy, sell, rent and lease', href: '#marketplace', action: 'Explore market' },
   { icon: '💼', title: 'Job Finder', detail: 'Find work and recruit talent', href: '#job-finder', action: 'Explore jobs' },
+  { icon: '🎓', title: 'General Training', detail: 'Export, cupping, business and more', href: '#training', action: 'Explore training' },
   { icon: '🤝', title: 'MEAGRAM', detail: 'Professional and community network', href: '#meagram', action: 'Preview network', upcoming: true },
 ];
 
