@@ -574,3 +574,25 @@ button:disabled{cursor:not-allowed}
 .logistics-roadmap-note small{color:#837b70;font-size:10px;line-height:1.7}
 @media(max-width:650px){.logistics-service-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.logistics-service-grid{grid-template-columns:1fr}}
+
+
+/* MEA BOKO Tender & Procurement mini-app foundation */
+.procurement-miniapp{padding-top:42px;padding-bottom:54px}
+.procurement-miniapp-hero{padding:clamp(26px,5vw,48px);border-radius:10px;background:linear-gradient(120deg,#302e42,#4d536f);color:#fff}
+.procurement-miniapp-hero .eyebrow{color:#e2d5a9}
+.procurement-miniapp-hero h2{margin:9px 0;color:#fff;font:600 clamp(29px,4.5vw,46px) 'Playfair Display',serif}
+.procurement-miniapp-hero>p:not(.eyebrow){max-width:650px;color:#e6e5ed;font-size:12px;line-height:1.8}
+.procurement-preview-label{display:inline-block;margin-top:13px;padding:8px 11px;border:1px solid #d4c99f;border-radius:3px;color:#f1e6c1;font-size:9px;font-weight:800;letter-spacing:.12em}
+.procurement-miniapp-heading{margin:28px 0 16px}
+.procurement-miniapp-heading h3{margin:5px 0;color:#343c55;font:600 25px 'Playfair Display',serif}
+.procurement-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.procurement-service-grid article{padding:20px;border:1px solid #e5e5eb;border-radius:8px;background:#fff}
+.procurement-service-grid article>span{font-size:24px}
+.procurement-service-grid h4{margin:12px 0 6px;color:#3c435b;font-size:14px}
+.procurement-service-grid p{margin:0;color:#77766f;font-size:11px;line-height:1.7}
+.procurement-safety-note{margin-top:18px;padding:20px;border-left:4px solid #a79a68;border-radius:6px;background:#f4f3ed}
+.procurement-safety-note strong{color:#4b4b3d;font-size:12px}
+.procurement-safety-note p{margin:8px 0;color:#65665e;font-size:11px;line-height:1.8}
+.procurement-safety-note small{color:#837b70;font-size:10px;line-height:1.7}
+@media(max-width:650px){.procurement-service-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.procurement-service-grid{grid-template-columns:1fr}}
