@@ -68,11 +68,8 @@ export default function MarketAssistant() {
     setBusy(true);
     try {
       if (!supabase) throw new Error('SUPABASE_NOT_CONFIGURED');
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) {
-        setMessages((items) => [...items, { from: 'assistant', text: t.signIn }]);
-        return;
-      }
+      // Guest visitors can ask public marketplace questions without creating an account.
+      // Supabase Edge Function still applies server-side rate limits and public-data-only context.
       const { data, error } = await supabase.functions.invoke('mea-boko-ai', { body: { message: question, language } });
       if (error) throw error;
       if (data?.error) throw new Error(data.error);

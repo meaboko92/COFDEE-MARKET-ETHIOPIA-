@@ -12,6 +12,8 @@ import ExporterDirectory from './ExporterDirectory';
 import CustomerVerificationPanel from './CustomerVerificationPanel';
 import JobFinder from './JobFinder';
 import WorldProductFinder from './WorldProductFinder';
+import WorldCoffeeBuyers from './WorldCoffeeBuyers';
+import { getOriginImage } from './originImages';
 
 const productLabels = {
   green_beans: 'Green coffee beans',
@@ -333,7 +335,7 @@ export default function App() {
       {isTelegramApp && <div className="announcement" role="status">TELEGRAM MINI APP · MEA BOKO MARKETPLACE</div>}
       <header className="topbar">
         <a className="brand" href="#home" aria-label="MEA BOKO home"><span className="brand-mark">MB</span><span><b>MEA BOKO</b><small>COFFEE ETHIOPIA</small></span></a>
-        <nav><a href="#about">About us</a><a href="#marketplace">Marketplace</a><a href="#customer-inquiry">Contact</a><a href="#exporters">Exporters</a><a href="#world-product-finder">World Finder</a><a href="#showroom">Showroom</a><a href="#suppliers">For suppliers</a><a href="#verification">Verification</a><a href="#job-finder">Job Finder</a></nav>
+        <nav><a href="#about">About us</a><a href="#marketplace">Products</a><a href="#marketplace">Marketplace</a><a href="#customer-inquiry">Contact</a><a href="#exporters">Exporters</a><a href="#world-product-finder">World Finder</a><a href="#world-coffee-buyers">Global Buyers</a><a href="#showroom">Showroom</a><a href="#suppliers">For suppliers</a><a href="#verification">Verification</a><a href="#job-finder">Job Finder</a></nav>
         <a className="nav-cta" href="#suppliers">Join the market <span>↗</span></a>
       </header>
 
@@ -411,6 +413,13 @@ export default function App() {
           <div><p className="eyebrow">THE COFFEE MARKET</p><h2>Explore available coffee</h2><p>Find products by type, market and Ethiopian origin.</p></div>
           <div className="market-status"><span className={dbMessage.startsWith('Connected') ? 'status-dot live' : 'status-dot'} />{dbMessage}</div>
         </div>
+        <div className="product-category-menu" aria-label="Coffee product categories">
+          <span>Shop by product</span>
+          <button type="button" className={productType === 'all' ? 'active' : ''} onClick={() => setProductType('all')}>All products</button>
+          <button type="button" className={productType === 'green_beans' ? 'active' : ''} onClick={() => setProductType('green_beans')}>Green beans</button>
+          <button type="button" className={productType === 'roasted_beans' ? 'active' : ''} onClick={() => setProductType('roasted_beans')}>Roasted coffee</button>
+          <button type="button" className={productType === 'ground_coffee' ? 'active' : ''} onClick={() => setProductType('ground_coffee')}>Ground coffee</button>
+        </div>
         <div className="filters">
           <label className="search-box"><span>⌕</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search coffee, origin, process…" /></label>
           <select aria-label="Coffee type" value={productType} onChange={(event) => setProductType(event.target.value)}><option value="all">All coffee types</option><option value="green_beans">Green coffee beans</option><option value="roasted_beans">Roasted coffee</option><option value="ground_coffee">Ground coffee</option></select>
@@ -421,7 +430,7 @@ export default function App() {
         {loading ? <div className="empty-market">Loading coffee listings…</div> : filteredListings.length ? (
           <div className="product-grid">{filteredListings.map((item) => (
             <article className="product-card" key={item.id}>
-              <div className="product-visual">{item.photo_url ? <img className="product-photo" src={item.photo_url} alt={`${item.name} coffee product`} loading="lazy" /> : <div className="product-photo-placeholder"><span className="product-chip">{productLabels[item.product_type] || item.product_type}</span><div className="product-bean">✦</div></div>}<span className="product-origin">{item.origins?.name || 'Ethiopia'}</span></div>
+              <div className="product-visual">{item.photo_url ? <img className="product-photo" src={item.photo_url || getOriginImage(item.origins?.name)} alt={`${item.name} from ${item.origins?.name || "Ethiopia"} coffee origin`} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = getOriginImage(item.origins?.name); }} /> : <><img className="product-photo" src={getOriginImage(item.origins?.name)} alt={`${item.origins?.name || "Ethiopia"} coffee origin`} loading="lazy" /><span className="product-chip">{productLabels[item.product_type] || item.product_type}</span></>}<span className="product-origin">{item.origins?.name || 'Ethiopia'}</span></div>
               <div className="product-info"><div className="product-meta"><span>{item.origins?.region || 'Ethiopia'}</span><span>{item.market === 'both' ? 'Domestic + Export' : item.market}</span>{item.supplierVerified && <span className="verified-badge">✓ Business verified</span>}</div><h3>{item.name}</h3><p>{[item.process, item.grade].filter(Boolean).join(' · ') || 'Ethiopian coffee'}</p>{item.tasting_notes && <p className="tasting-notes">{item.tasting_notes}</p>}<div className="product-bottom"><div><strong>{money(item.price, item.currency)}</strong>{item.available_quantity_kg !== null && <small>{Number(item.available_quantity_kg).toLocaleString()} kg available</small>}</div><div className="product-actions"><button className="button button-dark" onClick={() => { setSelectedListing(item); setModalMode('inquiry'); setInquirySent(false); setOrderSent(false); setInquiryMessage(''); setError(''); }}>Inquire <span>↗</span></button><button className="button button-gold" onClick={() => { setSelectedListing(item); setModalMode('order'); setOrderSent(false); setInquirySent(false); setError(''); }}>Request order <span>↗</span></button></div></div></div>
             </article>
           ))}</div>
@@ -432,6 +441,8 @@ export default function App() {
         <div className="section-head"><div><p className="eyebrow">THE PLACES BEHIND THE FLAVOR</p><h2>Explore Ethiopian origins</h2><p>Discover the coffee-growing regions represented in our marketplace.</p></div></div>
         <div className="origin-grid">{origins.filter((item) => item.origin_level === 'origin').map((item, index) => <article className={`origin-card origin-${index % 3}`} key={item.id}><span className="origin-number">{String(index + 1).padStart(2, '0')}</span><div><h3>{item.name}</h3><p>{[origins.find((parent) => parent.id === item.parent_id)?.name, item.region].filter(Boolean).join(' · ')}</p>{item.description && <small>{item.description}</small>}</div><span className="origin-arrow">↗</span></article>)}</div>
       </section>
+
+      <WorldCoffeeBuyers />
 
       <section className="customer-inquiry-section section-wrap" id="customer-inquiry">
         <div className="section-head">
