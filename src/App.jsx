@@ -333,7 +333,7 @@ export default function App() {
       {isTelegramApp && <div className="announcement" role="status">TELEGRAM MINI APP · MEA BOKO MARKETPLACE</div>}
       <header className="topbar">
         <a className="brand" href="#home" aria-label="MEA BOKO home"><span className="brand-mark">MB</span><span><b>MEA BOKO</b><small>COFFEE ETHIOPIA</small></span></a>
-        <nav><a href="#about">About us</a><a href="#marketplace">Marketplace</a><a href="#customer-inquiry">Contact</a><a href="#exporters">Exporters</a><a href="#world-product-finder">World Finder</a><a href="#showroom">Showroom</a><a href="#suppliers">For suppliers</a><a href="#verification">Verification</a><a href="#job-finder">Job Finder</a></nav>
+        <nav><a href="#about">About us</a><a href="#marketplace">Products</a><a href="#marketplace">Marketplace</a><a href="#customer-inquiry">Contact</a><a href="#exporters">Exporters</a><a href="#world-product-finder">World Finder</a><a href="#showroom">Showroom</a><a href="#suppliers">For suppliers</a><a href="#verification">Verification</a><a href="#job-finder">Job Finder</a></nav>
         <a className="nav-cta" href="#suppliers">Join the market <span>↗</span></a>
       </header>
 
@@ -410,6 +410,13 @@ export default function App() {
         <div className="section-head">
           <div><p className="eyebrow">THE COFFEE MARKET</p><h2>Explore available coffee</h2><p>Find products by type, market and Ethiopian origin.</p></div>
           <div className="market-status"><span className={dbMessage.startsWith('Connected') ? 'status-dot live' : 'status-dot'} />{dbMessage}</div>
+        </div>
+        <div className="product-category-menu" aria-label="Coffee product categories">
+          <span>Shop by product</span>
+          <button type="button" className={productType === 'all' ? 'active' : ''} onClick={() => setProductType('all')}>All products</button>
+          <button type="button" className={productType === 'green_beans' ? 'active' : ''} onClick={() => setProductType('green_beans')}>Green beans</button>
+          <button type="button" className={productType === 'roasted_beans' ? 'active' : ''} onClick={() => setProductType('roasted_beans')}>Roasted coffee</button>
+          <button type="button" className={productType === 'ground_coffee' ? 'active' : ''} onClick={() => setProductType('ground_coffee')}>Ground coffee</button>
         </div>
         <div className="filters">
           <label className="search-box"><span>⌕</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search coffee, origin, process…" /></label>
