@@ -12,6 +12,8 @@ import ExporterDirectory from './ExporterDirectory';
 import CustomerVerificationPanel from './CustomerVerificationPanel';
 import JobFinder from './JobFinder';
 import WorldProductFinder from './WorldProductFinder';
+import WorldCoffeeBuyers from './WorldCoffeeBuyers';
+import { getOriginImage } from './originImages';
 
 const productLabels = {
   green_beans: 'Green coffee beans',
@@ -428,7 +430,7 @@ export default function App() {
         {loading ? <div className="empty-market">Loading coffee listings…</div> : filteredListings.length ? (
           <div className="product-grid">{filteredListings.map((item) => (
             <article className="product-card" key={item.id}>
-              <div className="product-visual">{item.photo_url ? <img className="product-photo" src={item.photo_url} alt={`${item.name} coffee product`} loading="lazy" /> : <div className="product-photo-placeholder"><span className="product-chip">{productLabels[item.product_type] || item.product_type}</span><div className="product-bean">✦</div></div>}<span className="product-origin">{item.origins?.name || 'Ethiopia'}</span></div>
+              <div className="product-visual">{item.photo_url ? <img className="product-photo" src={item.photo_url || getOriginImage(item.origins?.name)} alt={`${item.name} from ${item.origins?.name || "Ethiopia"} coffee origin`} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = getOriginImage(item.origins?.name); }} /> : <><img className="product-photo" src={getOriginImage(item.origins?.name)} alt={`${item.origins?.name || "Ethiopia"} coffee origin`} loading="lazy" /><span className="product-chip">{productLabels[item.product_type] || item.product_type}</span></>}<span className="product-origin">{item.origins?.name || 'Ethiopia'}</span></div>
               <div className="product-info"><div className="product-meta"><span>{item.origins?.region || 'Ethiopia'}</span><span>{item.market === 'both' ? 'Domestic + Export' : item.market}</span>{item.supplierVerified && <span className="verified-badge">✓ Business verified</span>}</div><h3>{item.name}</h3><p>{[item.process, item.grade].filter(Boolean).join(' · ') || 'Ethiopian coffee'}</p>{item.tasting_notes && <p className="tasting-notes">{item.tasting_notes}</p>}<div className="product-bottom"><div><strong>{money(item.price, item.currency)}</strong>{item.available_quantity_kg !== null && <small>{Number(item.available_quantity_kg).toLocaleString()} kg available</small>}</div><div className="product-actions"><button className="button button-dark" onClick={() => { setSelectedListing(item); setModalMode('inquiry'); setInquirySent(false); setOrderSent(false); setInquiryMessage(''); setError(''); }}>Inquire <span>↗</span></button><button className="button button-gold" onClick={() => { setSelectedListing(item); setModalMode('order'); setOrderSent(false); setInquirySent(false); setError(''); }}>Request order <span>↗</span></button></div></div></div>
             </article>
           ))}</div>
@@ -439,6 +441,8 @@ export default function App() {
         <div className="section-head"><div><p className="eyebrow">THE PLACES BEHIND THE FLAVOR</p><h2>Explore Ethiopian origins</h2><p>Discover the coffee-growing regions represented in our marketplace.</p></div></div>
         <div className="origin-grid">{origins.filter((item) => item.origin_level === 'origin').map((item, index) => <article className={`origin-card origin-${index % 3}`} key={item.id}><span className="origin-number">{String(index + 1).padStart(2, '0')}</span><div><h3>{item.name}</h3><p>{[origins.find((parent) => parent.id === item.parent_id)?.name, item.region].filter(Boolean).join(' · ')}</p>{item.description && <small>{item.description}</small>}</div><span className="origin-arrow">↗</span></article>)}</div>
       </section>
+
+      <WorldCoffeeBuyers />
 
       <section className="customer-inquiry-section section-wrap" id="customer-inquiry">
         <div className="section-head">
