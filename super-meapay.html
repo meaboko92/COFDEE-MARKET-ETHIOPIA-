@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b3029">
+<title>SUPER MEAPAY | MEA BOKO</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#18372e;background:#f4f7f3;--deep:#0b3029;--green:#17634b;--gold:#e7c477;--muted:#718078;--line:#dfe8e0}
+*{box-sizing:border-box}body{margin:0}.top{height:70px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(4vw,18px)}a{color:inherit}.brand{font-weight:850;letter-spacing:.08em;text-decoration:none;display:flex;gap:10px;align-items:center}.mark{width:39px;height:39px;border-radius:12px;background:var(--deep);color:var(--gold);display:grid;place-items:center}.brand small{display:block;font-size:9px;color:#9a7b40;letter-spacing:.2em}.nav{font-size:12px;font-weight:700;text-decoration:none;color:#526b60}.hero{padding:50px max(5vw,20px);background:linear-gradient(125deg,#092c26,#17634b);color:white}.wrap{max-width:1120px;margin:auto}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--gold)}h1{font-size:clamp(36px,6vw,60px);line-height:1.03;margin:14px 0}.hero p{max-width:720px;color:#d6e7dc;line-height:1.7;font-size:14px}.notice{margin:24px auto 0;background:#fff8e8;border:1px solid #ead8a9;color:#725b2b;padding:14px 16px;border-radius:12px;font-size:12px;line-height:1.7}.main{max-width:1120px;margin:auto;padding:28px 20px 60px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:24px 0 15px}.section-head h2{margin:0;font-size:22px}.muted{font-size:12px;color:var(--muted);line-height:1.6}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:18px}.card h3{margin:8px 0;font-size:16px}.icon{font-size:25px}.status{display:inline-flex;padding:6px 9px;border-radius:20px;background:#f1f3ef;color:#65746a;font-size:9px;font-weight:800;letter-spacing:.08em}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{display:inline-flex;border:0;border-radius:9px;padding:12px 15px;background:var(--deep);color:white;font-weight:750;font-size:12px;text-decoration:none;cursor:pointer}.btn.alt{background:#e9c77c;color:#18372e}.btn:focus-visible,a:focus-visible{outline:3px solid #c69b45;outline-offset:3px}.providers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.provider{background:white;border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}.provider b{font-size:13px}.provider small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.footer{background:var(--deep);color:#c5d8cc;text-align:center;padding:24px;font-size:11px}.footer a{color:var(--gold);text-decoration:none;font-weight:700}.info{display:none;margin-top:14px;padding:14px;border-radius:10px;background:#edf4ee;border:1px solid #d8e5d8;font-size:12px;line-height:1.7}.info.show{display:block}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.providers{grid-template-columns:1fr}.hero{padding:38px 20px}.nav{font-size:11px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="./"><span class="mark">MB</span><span>MEA BOKO<small>SUPER MEAPAY</small></span></a><a class="nav" href="./mea-pay.html">← MEA PAY home</a></header>
+<section class="hero"><div class="wrap"><div class="eyebrow">ONE PAYMENT INTEGRATION LAYER · MEA BOKO SUPER APP</div><h1>SUPER MEAPAY</h1><p>A unified payment-integration hub designed to connect approved local and international payment providers to MEA BOKO marketplaces and services. Each provider uses its own official, secure checkout and settlement process.</p><div class="actions"><a class="btn alt" href="./mea-sacco.html">Open MEA SACCO</a><a class="btn" href="./b2b.html">MEA BOKO B2B</a></div></div></section>
+<main class="main">
+<div class="notice"><b>Prototype only — no money can be deposited, stored, sent, borrowed or withdrawn here.</b><br>Provider names below are integration targets, not active connections. Real-money services require an eligible adult operator, licensed financial partners, regulatory approvals and provider onboarding. Never enter card details, passwords, PINs, API keys or one-time codes on this prototype.</div>
+<div class="section-head"><div><h2>One integration wallet layer</h2><p class="muted">Shared payment orchestration for MEA BOKO departments. No customer funds are held by this preview.</p></div><span class="status">DEMO · NOT CONNECTED</span></div>
+<div class="grid">
+<article class="card"><div class="icon">🧭</div><h3>Provider routing</h3><p class="muted">Choose an approved provider based on country, currency, transaction type and merchant eligibility.</p><span class="status">ARCHITECTURE PREVIEW</span></article>
+<article class="card"><div class="icon">🧾</div><h3>Unified transaction records</h3><p class="muted">Track safe provider references, order IDs, status updates, refunds and reconciliation records.</p><span class="status">DEMO DATA ONLY</span></article>
+<article class="card"><div class="icon">🛡️</div><h3>Security & compliance</h3><p class="muted">Server-side secrets, verified webhooks, audit trails, access controls and compliance checks.</p><span class="status">DESIGN REQUIREMENTS</span></article>
+</div>
+<div class="section-head"><div><h2>Payment connector directory</h2><p class="muted">Status is intentionally set to “Not connected” until official sandbox tests and approvals are complete.</p></div></div>
+<div class="providers">
+<div class="provider"><div><b>PayPal</b><small>International checkout · merchant eligibility varies</small></div><span class="status">NOT CONNECTED</span></div>
+<div class="provider"><div><b>Google Pay</b><small>Wallet checkout through supported processors and markets</small></div><span class="status">NOT CONNECTED</span></div>
+<div class="provider"><div><b>Apple Pay</b><small>Supported devices, countries and merchant processors</small></div><span class="status">NOT CONNECTED</span></div>
+<div class="provider"><div><b>Visa / Mastercard</b><small>Card processing through an approved acquirer</small></div><span class="status">NOT CONNECTED</span></div>
+<div class="provider"><div><b>Chapa</b><small>Ethiopian payment gateway · merchant onboarding required</small></div><span class="status">NOT CONNECTED</span></div>
+<div class="provider"><div><b>Telebirr</b><small>Ethiopian mobile money · approved merchant integration</small></div><span class="status">NOT CONNECTED</span></div>
+<div class="provider"><div><b>Ethiopian banks</b><small>Bank transfer or bank API partnerships</small></div><span class="status">NOT CONNECTED</span></div>
+<div class="provider"><div><b>African mobile money</b><small>Country-specific licensed providers</small></div><span class="status">NOT CONNECTED</span></div>
+<div class="provider"><div><b>International bank transfer</b><small>Eligible banking and remittance partners</small></div><span class="status">NOT CONNECTED</span></div>
+<div class="provider"><div><b>Future providers</b><small>Extensible adapter architecture</small></div><span class="status">READY FOR DESIGN</span></div>
+</div>
+<div class="section-head"><div><h2>Connected MEA BOKO departments</h2><p class="muted">One integration layer; separate order, ledger and reporting scopes for each department.</p></div></div>
+<div class="grid">
+<article class="card"><div class="icon">☕</div><h3>Coffee & Agriculture</h3><p class="muted">Order payment handoff and supplier settlement records.</p></article>
+<article class="card"><div class="icon">🏢</div><h3>Sell & Rent</h3><p class="muted">Marketplace invoices, payment requests and settlement tracking.</p></article>
+<article class="card"><div class="icon">🛍️</div><h3>MEA Shopping</h3><p class="muted">Merchant checkout and order status references.</p></article>
+<article class="card"><div class="icon">⛏️</div><h3>MEA Mining</h3><p class="muted">Business invoice and approved B2B payment workflows.</p></article>
+<article class="card"><div class="icon">🤝</div><h3>MEA SACCO</h3><p class="muted">Cooperative member records and contribution tracking prototype.</p><a class="btn" href="./mea-sacco.html">Open SACCO</a></article>
+<article class="card"><div class="icon">🧠</div><h3>MEA BOKO SUPER AI</h3><p class="muted">Read-only payment reporting and alerts; no autonomous transfers or credit decisions.</p></article>
+</div>
+<div class="section-head"><div><h2>Integration requirements</h2><p class="muted">Use this checklist before any provider is described as connected.</p></div></div>
+<div class="card"><ol class="muted"><li>Confirm legal entity, country and merchant eligibility with the provider.</li><li>Obtain official sandbox access and API documentation.</li><li>Store credentials only as server-side secrets.</li><li>Implement signed webhook verification and idempotency.</li><li>Test success, failure, cancellation, refund and reconciliation flows.</li><li>Complete legal, security and compliance review before live activation.</li></ol><button class="btn alt" id="requirementsBtn" type="button">Show integration note</button><div class="info" id="requirementsInfo">This page is a front-end prototype. It does not connect to PayPal, Google Pay, banks, Chapa, Telebirr or any other provider. No API credentials or live financial actions are configured.</div></div>
+</main>
+<footer class="footer">MEA BOKO SUPER APP · <a href="./mea-sacco.html">MEA SACCO</a> · <a href="./b2b.html">B2B HOME</a> · <a href="./mea-pay.html">MEA PAY</a></footer>
+<script>document.getElementById('requirementsBtn').addEventListener('click',()=>document.getElementById('requirementsInfo').classList.toggle('show'));</script>
+</body></html>
