@@ -62,7 +62,7 @@ export default function WorldCoffeeBuyers() {
             <h3>{buyer.company_name}</h3>
             <p>{buyer.buyer_type}</p>
             <div className="world-buyer-tags">{(buyer.product_focus || []).map((item) => <span key={item}>{item}</span>)}</div>
-            <a href={buyer.source_url} target="_blank" rel="noreferrer">View source ({buyer.source_year || 'source'}) ↗</a>
+            <div className="world-buyer-links">{buyer.website && <a href={buyer.website} target="_blank" rel="noreferrer">Company website ↗</a>}<a href={buyer.source_url} target="_blank" rel="noreferrer">Source record ↗</a></div>
           </article>;
         })}</div>
       ) : <div className="empty-market"><h3>No companies in this filter yet</h3><p>MEA BOKO can add more public-source companies as country research is completed.</p></div>}
