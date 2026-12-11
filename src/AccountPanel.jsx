@@ -256,6 +256,23 @@ export default function AccountPanel() {
     }
   }
 
+  async function signInWithProvider(provider) {
+    if (!supabase || busy) return;
+    setBusy(true); setError(''); setMessage('');
+    const redirectTo = window.location.origin + window.location.pathname + '#account';
+    const { error: oauthError } = await supabase.auth.signInWithOAuth({
+      provider,
+      options: {
+        redirectTo,
+        ...(provider === 'google' ? { queryParams: { prompt: 'select_account' } } : {}),
+      },
+    });
+    if (oauthError) {
+      setBusy(false);
+      setError(oauthError.message);
+    }
+  }
+
   async function signOut() {
     setBusy(true);
     const { error: signOutError } = await supabase.auth.signOut();
@@ -710,6 +727,14 @@ export default function AccountPanel() {
       {message && <div className="notice account-message">{message}</div>}
       {!user ? <>
         <div className="account-tabs"><button className={mode === 'login' ? 'active' : ''} onClick={() => { setMode('login'); setError(''); }}>Sign in</button><button className={mode === 'signup' ? 'active' : ''} onClick={() => { setMode('signup'); setError(''); }}>Create account</button></div>
+        <div className="social-auth-block">
+          <p>New to MEA BOKO? Create an account securely with a provider you already use.</p>
+          <button type="button" className="social-auth-button google" onClick={() => signInWithProvider('google')} disabled={busy}><span className="social-mark">G</span> Continue with Google</button>
+          <button type="button" className="social-auth-button facebook" onClick={() => signInWithProvider('facebook')} disabled={busy}><span className="social-mark">f</span> Continue with Facebook</button>
+          <button type="button" className="social-auth-button apple" onClick={() => signInWithProvider('apple')} disabled={busy}><span className="social-mark">●</span> Continue with Apple</button>
+          <button type="button" className="social-auth-button x-social" onClick={() => signInWithProvider('twitter')} disabled={busy}><span className="social-mark">𝕏</span> Continue with X</button>
+          <div className="social-auth-divider"><span>or use email</span></div>
+        </div>
         <form onSubmit={submitAuth} className="account-form">
           {mode === 'signup' && <label>Full name<input name="full_name" required autoComplete="name" placeholder="Your full name" /></label>}
           <label>Email address<input name="email" type="email" required autoComplete="email" placeholder="you@example.com" /></label>
