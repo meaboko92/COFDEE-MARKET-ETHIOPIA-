@@ -8,7 +8,7 @@ import ExecutiveDashboard from './ExecutiveDashboard';
 import SupplierListingPanel from './SupplierListingPanel';
 import MarketAssistant from './MarketAssistant';
 import CoffeeShowroom from './CoffeeShowroom';
-import ExporterDirectory from './ExporterDirectory';
+import TradeNetworkDirectory from './TradeNetworkDirectory';
 import CustomerVerificationPanel from './CustomerVerificationPanel';
 import JobFinder from './JobFinder';
 import WorldProductFinder from './WorldProductFinder';
@@ -403,7 +403,7 @@ export default function App() {
         <p className="featured-coffee-note">Actual availability, processing method, grade, quantity and price are shown on individual marketplace listings.</p>
       </section>
 
-      <ExporterDirectory />
+      <TradeNetworkDirectory />
 
       <WorldProductFinder />
 
