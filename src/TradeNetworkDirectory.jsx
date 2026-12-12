@@ -38,7 +38,7 @@ export default function TradeNetworkDirectory() {
       setDirectoryError('');
       let request = supabase.from('coffee_trade_directory_public')
         .select('id,category,name,country,region,city,record_source')
-        .eq('category', active).order('name').limit(100);
+        .eq('category', current.value).order('name').limit(100);
       if (term) request = request.or(`name.ilike.%${term}%,country.ilike.%${term}%,region.ilike.%${term}%,city.ilike.%${term}%`);
       const { data, error } = await request;
       if (cancelled) return;
