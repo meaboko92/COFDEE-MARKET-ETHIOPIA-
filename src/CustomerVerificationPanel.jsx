@@ -12,6 +12,7 @@ export default function CustomerVerificationPanel(){
  async function submit(e){
   e.preventDefault();const form=e.currentTarget;setErr('');setMsg('');if(!user){setErr('Sign in first.');return}
   const chosen=Object.entries(files).filter(([,f])=>f);if(!adultConfirm){setErr('An adult account holder or authorized adult representative must submit identity documents.');return}if(!name.trim()||!chosen.length){setErr('Enter your business/customer name and select at least one document.');return}
+  const fileKeys=chosen.map(([,f])=>`${f.name}:${f.size}:${f.lastModified}`);if(new Set(fileKeys).size!==fileKeys.length){setErr('The same file appears to be selected for more than one document type. Choose the correct separate file for each field.');return}
   for(const [,f] of chosen){if(!MIME.includes(f.type)){setErr('PDF, JPG or PNG files only.');return}if(f.size>10*1024*1024){setErr('Each file must be 10 MB or smaller.');return}}
   setBusy(true);let bid=null;const paths=[];
   try{
