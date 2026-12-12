@@ -52,8 +52,9 @@ export default function TradeNetworkDirectory() {
 
   async function submitBusiness(event) {
     event.preventDefault();
+    const formElement = event.currentTarget;
     if (!supabase) { setRegisterError('The MEA BOKO database is not connected.'); return; }
-    const form = new FormData(event.currentTarget);
+    const form = new FormData(formElement);
     const businessName = String(form.get('business_name') || '').trim();
     const businessType = String(form.get('business_type') || '');
     const country = String(form.get('country') || 'Ethiopia').trim();
@@ -84,7 +85,7 @@ export default function TradeNetworkDirectory() {
       });
       if (error) throw error;
       setRegisterMessage('Your business application has been received. It will appear in the public directory only after MEA BOKO verifies it.');
-      event.currentTarget.reset();
+      formElement.reset();
     } catch (error) {
       setRegisterError(error?.message || 'Your business application could not be submitted. Please try again.');
     } finally {
