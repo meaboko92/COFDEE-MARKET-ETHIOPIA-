@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
 import PrivateBuyerLeads from './PrivateBuyerLeads';
+import BusinessDirectoryAdmin from './BusinessDirectoryAdmin';
 
 export default function AdminPanel() {
   const [admin, setAdmin] = useState(false);
@@ -307,8 +308,9 @@ export default function AdminPanel() {
   })).filter((item) => item.quantity || item.value);
 
   return <section className="admin-section" id="admin">\n    <PrivateBuyerLeads />
+    <BusinessDirectoryAdmin />
     <div className="admin-heading"><div><p className="eyebrow">PRIVATE MANAGEMENT</p><h2>MEA BOKO Admin Dashboard</h2><p>Manage marketplace operations, customer relationships, trade and compliance from one workspace.</p>{lastRefreshed && <small className="admin-refresh-time">Last refreshed: {lastRefreshed.toLocaleString()}</small>}</div><button className="button button-dark" onClick={loadDashboard} disabled={dashboardLoading}>{dashboardLoading ? 'Refreshing…' : 'Refresh dashboard ↻'}</button></div>
-    <nav className="admin-quick-nav" aria-label="Admin module shortcuts"><a href="#admin-accounts">Accounts</a><a href="#admin-inventory">Inventory</a><a href="#admin-finance">Finance</a><a href="#admin-buyers">Buyers</a><a href="#admin-suppliers">Suppliers</a><a href="#admin-verification">Verification</a><a href="#admin-listings">Listings</a><a href="#admin-inquiries">Inquiries</a><a href="#admin-logistics">Logistics</a><a href="#admin-exports">Exports</a><a href="#admin-documents">Documents</a><a href="#admin-orders">Orders</a></nav>
+    <nav className="admin-quick-nav" aria-label="Admin module shortcuts"><a href="#admin-accounts">Accounts</a><a href="#admin-business-directory">Business Directory</a><a href="#admin-inventory">Inventory</a><a href="#admin-finance">Finance</a><a href="#admin-buyers">Buyers</a><a href="#admin-suppliers">Suppliers</a><a href="#admin-verification">Verification</a><a href="#admin-listings">Listings</a><a href="#admin-inquiries">Inquiries</a><a href="#admin-logistics">Logistics</a><a href="#admin-exports">Exports</a><a href="#admin-documents">Documents</a><a href="#admin-orders">Orders</a></nav>
     {error && <div className="notice error-notice">{error}</div>}
     {notice && <div className="notice account-message">{notice}</div>}
     <div className="admin-stats">
