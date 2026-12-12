@@ -26,6 +26,15 @@ const money = (price, currency) => {
   return `${Number(price).toLocaleString()} ${currency || ''}`.trim();
 };
 
+const notifyCoffeeAdmin = (eventType, details) => {
+  if (!supabase) return;
+  supabase.functions.invoke('coffee-admin-notify', {
+    body: { event_type: eventType, details },
+  }).then(({ error }) => {
+    if (error) console.warn('MEA BOKO admin notification failed; database record remains saved.', error);
+  }).catch((error) => console.warn('MEA BOKO admin notification failed; database record remains saved.', error));
+};
+
 export default function App() {
   const [listings, setListings] = useState([]);
   const [origins, setOrigins] = useState([]);
@@ -127,6 +136,14 @@ export default function App() {
       setError(submitError.message);
       return;
     }
+    notifyCoffeeAdmin('listing_inquiry', {
+      listing_id: selectedListing.id,
+      coffee_name: selectedListing.name,
+      name: String(form.get('name') || '').trim(),
+      email: String(form.get('email') || '').trim(),
+      phone: String(form.get('phone') || '').trim() || null,
+      message: String(form.get('message') || '').trim(),
+    });
     setInquirySent(true);
     setInquiryMessage('Your inquiry has been submitted. The MEA BOKO team can follow up using the contact details you provided.');
     formElement.reset();
@@ -158,6 +175,11 @@ export default function App() {
     try {
       const { error: submitError } = await supabase.from('inquiries').insert(inquiry);
       if (submitError) throw submitError;
+      notifyCoffeeAdmin('customer_inquiry', {
+        name: inquiry.name, email: inquiry.email, phone: inquiry.phone,
+        inquiry_type: String(form.get('inquiry_type') || 'General inquiry'),
+        message: String(form.get('message') || '').trim(),
+      });
 
       // Forward the same customer inquiry to the existing active MEA BOKO Central AI gateway.
       // The gateway routes website inquiries to the shared brain and returns an approval-only draft.
@@ -222,6 +244,13 @@ export default function App() {
       setError(orderError.message);
       return;
     }
+    notifyCoffeeAdmin('order_request', {
+      listing_id: selectedListing.id,
+      coffee_name: selectedListing.name,
+      buyer_id: user.id,
+      quantity_kg: quantity,
+      currency: String(form.get('currency') || 'ETB'),
+    });
     setOrderSent(true);
     setOrderMessage('Your order request has been created. Sign in to your account to message the supplier and discuss your price. No payment has been taken.');
     formElement.reset();
@@ -290,6 +319,15 @@ export default function App() {
         .insert(application);
 
       if (submitError) throw submitError;
+      notifyCoffeeAdmin('supplier_application', {
+        contact_person: application.contact_person,
+        business_name: application.business_name,
+        email: application.email,
+        phone: application.phone,
+        business_role: application.business_role,
+        market_interest: application.market_interest,
+        coffee_details: application.coffee_details,
+      });
 
       setSupplierSent(true);
       formElement.reset();
