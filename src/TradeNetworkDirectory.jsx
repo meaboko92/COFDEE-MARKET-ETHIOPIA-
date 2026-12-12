@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { supabase, isSupabaseConfigured } from './lib/supabase.js';
 import exporterLeads from './data/exporter-leads.json';
 
 const groups = [
@@ -15,12 +16,33 @@ const groups = [
 export default function TradeNetworkDirectory() {
   const [active, setActive] = useState('importers');
   const [queries, setQueries] = useState({});
+  const [directoryRows, setDirectoryRows] = useState([]);
+  const [directoryLoading, setDirectoryLoading] = useState(false);
+  const [directoryError, setDirectoryError] = useState('');
   const current = groups.find((group) => group.id === active);
   const term = (queries[active] || '').trim().toLowerCase();
   const exporterResults = useMemo(() => exporterLeads.filter((item) =>
     !term || [item.name, item.location, item.origins, item.products].some((value) => String(value || '').toLowerCase().includes(term))
   ), [term]);
   const isExporter = active === 'exporters';
+
+  useEffect(() => {
+    let cancelled = false;
+    async function loadDirectory() {
+      if (!isSupabaseConfigured || !supabase) { setDirectoryRows([]); return; }
+      setDirectoryLoading(true);
+      setDirectoryError('');
+      let request = supabase.from('coffee_trade_directory_public').select('id,category,name,country,region,city,record_source').eq('category', active).order('name').limit(100);
+      if (term) request = request.or(`name.ilike.%${term}%,country.ilike.%${term}%,region.ilike.%${term}%,city.ilike.%${term}%`);
+      const { data, error } = await request;
+      if (cancelled) return;
+      if (error) { setDirectoryError('Directory records could not be loaded. Please try again later.'); setDirectoryRows([]); }
+      else { setDirectoryRows(data || []); }
+      setDirectoryLoading(false);
+    }
+    loadDirectory();
+    return () => { cancelled = true; };
+  }, [active, term]);
 
   return (
     <section className="trade-network section-wrap" id="trade-network">
@@ -44,25 +66,20 @@ export default function TradeNetworkDirectory() {
           <h3>{current.title}</h3>
           <p>{current.description}</p>
           <label className="search-box trade-search"><span aria-hidden="true">⌕</span><input type="search" value={queries[active] || ''} onChange={(event) => setQueries((previous) => ({ ...previous, [active]: event.target.value }))} placeholder={current.hint} aria-label={'Search ' + current.title} /></label>
-          {isExporter ? (
-            <div className="trade-results">
-              <p className="trade-result-count">{exporterResults.length} preliminary public-directory leads · not verified by MEA BOKO</p>
-              {exporterResults.map((item) => (
-                <article className="exporter-card" key={item.id}>
-                  <div className="exporter-card-top"><span className="exporter-number">#{String(item.id).padStart(2, '0')}</span><span className="exporter-status">Unverified lead</span></div>
-                  <h4>{item.name}</h4><p>{item.location}</p><p><strong>Origins:</strong> {item.origins}</p><p><strong>Products:</strong> {item.products}</p>
-                  <a href={item.sourceUrl} target="_blank" rel="noreferrer" className="exporter-source">View public source ↗</a>
-                </article>
-              ))}
-              {!exporterResults.length && <p className="empty-market">No exporter leads match this search.</p>}
-            </div>
-          ) : (
-            <div className="trade-empty">
-              <strong>No published {current.title.toLowerCase()} directory records yet.</strong>
-              <p>Use business registration to submit a profile. Entries will appear after admin review and verification.</p>
-              <a className="button button-dark" href="#suppliers">Register as {current.title.replace(' & Producers', '').replace(' & Agents', '')} ↗</a>
-            </div>
-          )}
+          <div className="trade-results">
+            {directoryLoading && <p className="trade-result-count">Loading verified {current.title.toLowerCase()}…</p>}
+            {directoryError && <p role="status" className="trade-result-count">{directoryError}</p>}
+            {!directoryLoading && !directoryError && <p className="trade-result-count">{directoryRows.length} verified {current.title.toLowerCase()} in the MEA BOKO directory</p>}
+            {directoryRows.map((item) => (
+              <article className="exporter-card" key={item.id}>
+                <div className="exporter-card-top"><span className="exporter-status">MEA BOKO verified</span></div>
+                <h4>{item.name}</h4>
+                <p>{[item.city, item.region, item.country].filter(Boolean).join(', ')}</p>
+              </article>
+            ))}
+            {!directoryLoading && !directoryError && !directoryRows.length && <p className="empty-market">No verified {current.title.toLowerCase()} are published yet. Register your business to apply for directory approval.</p>}
+            {isExporter && exporterResults.length > 0 && <div className="trade-result-count">Additional public exporter leads (not verified by MEA BOKO): {exporterResults.length}</div>}
+          </div>}
         </div>
       </div>
       <style>{`
