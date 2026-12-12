@@ -159,9 +159,10 @@ export default function App() {
       const { error: submitError } = await supabase.from('inquiries').insert(inquiry);
       if (submitError) throw submitError;
 
-      // Forward the same customer inquiry to the shared MEA BOKO Central AI.
-      // URL-encoded POST is a simple browser request and avoids a JSON preflight.
-      const centralAiWebhook = 'https://hook.eu1.make.com/78ye9bra7whgb33c7tkx8gfgrto98s6s';
+      // Forward the same customer inquiry to the existing active MEA BOKO Central AI gateway.
+      // The gateway routes website inquiries to the shared brain and returns an approval-only draft.
+      // URL-encoded POST avoids a JSON preflight.
+      const centralAiWebhook = 'https://hook.eu1.make.com/cf371u6wqhkbv2yurilnqpze5p7la3vd';
       const webhookPayload = new URLSearchParams({
         name: inquiry.name,
         email: inquiry.email,
