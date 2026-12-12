@@ -414,18 +414,30 @@ export default function App() {
           <div><p className="eyebrow">THE COFFEE MARKET</p><h2>Explore available coffee</h2><p>Find products by type, market and Ethiopian origin.</p></div>
           <div className="market-status"><span className={dbMessage.startsWith('Connected') ? 'status-dot live' : 'status-dot'} />{dbMessage}</div>
         </div>
-        <div className="product-category-menu" aria-label="Coffee product categories">
-          <span>Shop by product</span>
-          <button type="button" className={productType === 'all' ? 'active' : ''} onClick={() => setProductType('all')}>All products</button>
-          <button type="button" className={productType === 'green_beans' ? 'active' : ''} onClick={() => setProductType('green_beans')}>Green beans</button>
-          <button type="button" className={productType === 'roasted_beans' ? 'active' : ''} onClick={() => setProductType('roasted_beans')}>Roasted coffee</button>
-          <button type="button" className={productType === 'ground_coffee' ? 'active' : ''} onClick={() => setProductType('ground_coffee')}>Ground coffee</button>
-        </div>
-        <div className="filters">
-          <label className="search-box"><span>⌕</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search coffee, origin, process…" /></label>
-          <select aria-label="Coffee type" value={productType} onChange={(event) => setProductType(event.target.value)}><option value="all">All coffee types</option><option value="green_beans">Green coffee beans</option><option value="roasted_beans">Roasted coffee</option><option value="ground_coffee">Ground coffee</option></select>
-          <select aria-label="Market" value={market} onChange={(event) => setMarket(event.target.value)}><option value="all">All markets</option><option value="domestic">Domestic</option><option value="export">International export</option></select>
-          <select aria-label="Coffee origin" value={origin} onChange={(event) => setOrigin(event.target.value)}><option value="all">All origins</option>{origins.filter((item) => item.origin_level === 'origin').map((item) => <option value={item.id} key={item.id}>{[origins.find((parent) => parent.id === item.parent_id)?.name, item.name].filter(Boolean).join(' / ')}</option>)}</select>
+        <style>{`
+          .market-search-controls{margin:22px 0 18px;display:grid;gap:12px}
+          .market-search-controls .search-box{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid #d9e0e8;border-radius:14px;background:#fff;box-shadow:0 5px 18px rgba(7,27,73,.06)}
+          .market-search-controls .search-box input{width:100%;min-width:0;border:0;outline:0;background:transparent;font:inherit;color:#172b45}
+          .market-filter-details{border:1px solid #dce3e9;border-radius:14px;background:#fff;overflow:hidden}
+          .market-filter-details>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;font-weight:750;color:#123c32}
+          .market-filter-details>summary::-webkit-details-marker{display:none}
+          .market-filter-details>summary:after{content:'＋';font-size:20px;color:#b58a13}
+          .market-filter-details[open]>summary:after{content:'−'}
+          .market-filter-details .filters{padding:0 14px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+          .market-filter-details .filters select{width:100%;min-width:0}
+          .market-filter-count{font-size:12px;color:#64748b;font-weight:500}
+        `}</style>
+        <div className="market-search-controls">
+          <label className="search-box"><span aria-hidden="true">⌕</span><input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search coffee, origin, process…" aria-label="Search coffee listings" /></label>
+          <details className="market-filter-details">
+            <summary><span>Categories & filters</span><span className="market-filter-count">{[productType !== 'all', market !== 'all', origin !== 'all'].filter(Boolean).length} filters active</span></summary>
+            <div className="filters">
+              <select aria-label="Coffee type" value={productType} onChange={(event) => setProductType(event.target.value)}><option value="all">All coffee types</option><option value="green_beans">Green coffee beans</option><option value="roasted_beans">Roasted coffee</option><option value="ground_coffee">Ground coffee</option></select>
+              <select aria-label="Market" value={market} onChange={(event) => setMarket(event.target.value)}><option value="all">All markets</option><option value="domestic">Domestic</option><option value="export">International export</option></select>
+              <select aria-label="Coffee origin" value={origin} onChange={(event) => setOrigin(event.target.value)}><option value="all">All origins</option>{origins.filter((item) => item.origin_level === 'origin').map((item) => <option value={item.id} key={item.id}>{[origins.find((parent) => parent.id === item.parent_id)?.name, item.name].filter(Boolean).join(' / ')}</option>)}</select>
+              <button type="button" className="button button-dark" onClick={() => { setProductType('all'); setMarket('all'); setOrigin('all'); setSearch(''); }}>Clear all filters</button>
+            </div>
+          </details>
         </div>
         {error && <div className="notice error-notice">{error}</div>}
         {loading ? <div className="empty-market">Loading coffee listings…</div> : filteredListings.length ? (
