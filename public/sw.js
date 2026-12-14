@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mea-boko-shell-v1';
+const CACHE_NAME = 'mea-boko-shell-v2-brand-icon';
 const APP_SHELL = ['./', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {
