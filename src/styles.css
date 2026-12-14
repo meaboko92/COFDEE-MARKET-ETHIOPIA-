@@ -517,3 +517,8 @@ button:disabled{cursor:not-allowed}
 .world-buyer-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:4px}
 .world-buyer-links a{font-size:10px;font-weight:700;color:#8b682e;text-decoration:none}
 .world-buyer-links a:hover{text-decoration:underline}
+
+
+/* MEA BOKO Coffee Ethiopia brand icon in the site header */
+.brand-mark-image{display:block;width:44px;height:44px;flex:0 0 44px;object-fit:cover;border-radius:13px;box-shadow:0 2px 8px rgba(7,27,73,.16)}
+.footer-brand .brand-mark-image{width:37px;height:37px;flex-basis:37px}
