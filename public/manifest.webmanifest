@@ -7,7 +7,7 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#F2F5F8",
+  "background_color": "#071B49",
   "theme_color": "#071B49",
   "categories": ["business", "shopping"],
   "icons": [
