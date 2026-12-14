@@ -1,3 +1,5 @@
+import './CoffeeMarketPulse.css';
+
 export default function CoffeeMarketPulse({ listings = [], origins = [], dbMessage = '' }) {
   const verifiedSuppliers = new Set(
     listings.filter((item) => item.supplierVerified && item.supplier_id).map((item) => item.supplier_id),
