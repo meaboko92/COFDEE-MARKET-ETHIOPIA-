@@ -1,7 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#071B49"/>
-  <circle cx="256" cy="256" r="188" fill="none" stroke="#D9B76E" stroke-width="12"/>
-  <path d="M128 330V180h42l86 96 86-96h42v150h-48v-78l-80 87-80-87v78z" fill="#fff"/>
-  <path d="M256 92c-34 36-45 70-28 100 17 29 51 37 73 13 27-29 8-72-45-113z" fill="#D9B76E"/>
-  <path d="M255 111c-7 30-5 55 12 77" fill="none" stroke="#071B49" stroke-width="8" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#07356e"/><stop offset=".58" stop-color="#0875ad"/><stop offset="1" stop-color="#071b49"/></linearGradient>
+    <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0a6"/><stop offset=".45" stop-color="#e9b84e"/><stop offset="1" stop-color="#9d641b"/></linearGradient>
+    <linearGradient id="bag" x2="1" y2="1"><stop stop-color="#0d4c8c"/><stop offset=".5" stop-color="#061c48"/><stop offset="1" stop-color="#0c3769"/></linearGradient>
+    <clipPath id="round"><rect x="10" y="10" width="492" height="492" rx="100"/></clipPath>
+  </defs>
+  <g clip-path="url(#round)">
+    <rect width="512" height="512" fill="url(#sky)"/>
+    <circle cx="400" cy="112" r="82" fill="#fff" opacity=".08"/>
+    <path d="M0 286 93 168l58 70 65-93 98 133 58-79 140 107v206H0Z" fill="#164f7e"/>
+    <path d="m0 318 103-86 61 49 78-97 92 103 65-60 113 89v196H0Z" fill="#0b315f"/>
+    <path d="M0 354q100-44 180 4t164-2 168 7v149H0Z" fill="#0a694f"/>
+    <path d="M0 390q88-42 174 0t167-1 171 4v122H0Z" fill="#073e35"/>
+    <path d="M35 48Q256-25 477 48" fill="none" stroke="url(#gold)" stroke-width="8"/>
+    <rect x="17" y="17" width="478" height="478" rx="94" fill="none" stroke="url(#gold)" stroke-width="13"/>
+    <rect x="31" y="31" width="450" height="450" rx="82" fill="none" stroke="#fff0a6" stroke-opacity=".45" stroke-width="2"/>
+    <g transform="translate(256 108)">
+      <path d="M-12-42c-35 24-37 56-7 71 24 12 46-4 44-30-2-19-16-31-37-41Z" fill="url(#gold)" stroke="#fff0a6" stroke-width="3"/>
+      <path d="M-5-31q-15 31 9 49" fill="none" stroke="#12345a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M-30 4q-37-27-52-2 20 25 52 2ZM25 4q37-27 52-2-20 25-52 2Z" fill="#56a85b" stroke="#d8ed9b" stroke-width="2"/>
+    </g>
+    <text x="256" y="184" text-anchor="middle" fill="url(#gold)" font-family="Georgia,serif" font-size="48" font-weight="bold" letter-spacing="1">MEA BOKO</text>
+    <text x="256" y="218" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="27" font-weight="bold">COFFEE ETHIOPIA</text>
+    <path d="M104 233h304" stroke="url(#gold)" stroke-width="3"/>
+    <text x="256" y="260" text-anchor="middle" fill="#ffe19a" font-family="Georgia,serif" font-size="17" font-style="italic">From Our Land to the World</text>
+    <g transform="translate(256 346)">
+      <path d="M-100-66h200l-13 155q-87 24-174 0Z" fill="url(#bag)" stroke="url(#gold)" stroke-width="5"/>
+      <path d="M-100-66h200v18h-200Z" fill="#09264e" stroke="url(#gold)" stroke-width="3"/>
+      <path d="M-60-5q60-40 120 0" fill="none" stroke="#e5bd64" stroke-width="3"/>
+      <path d="M0-37c-20 14-21 33-4 42 14 7 26-3 25-18-1-11-9-18-21-24Z" fill="url(#gold)"/>
+      <path d="M-2-30q-9 18 5 28" fill="none" stroke="#15345b" stroke-width="3" stroke-linecap="round"/>
+      <text x="0" y="28" text-anchor="middle" fill="#ffe39a" font-family="Georgia,serif" font-size="18" font-weight="bold">ETHIOPIAN</text>
+      <text x="0" y="50" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="18">SPECIALTY COFFEE</text>
+    </g>
+    <g fill="#5a321f" stroke="#d8a15c" stroke-width="2">
+      <ellipse cx="91" cy="457" rx="28" ry="13" transform="rotate(22 91 457)"/>
+      <ellipse cx="145" cy="467" rx="28" ry="13" transform="rotate(-18 145 467)"/>
+      <ellipse cx="201" cy="461" rx="28" ry="13" transform="rotate(12 201 461)"/>
+      <ellipse cx="258" cy="468" rx="28" ry="13" transform="rotate(-12 258 468)"/>
+      <ellipse cx="315" cy="461" rx="28" ry="13" transform="rotate(18 315 461)"/>
+      <ellipse cx="371" cy="467" rx="28" ry="13" transform="rotate(-20 371 467)"/>
+      <ellipse cx="423" cy="457" rx="28" ry="13" transform="rotate(15 423 457)"/>
+    </g>
+    <g fill="none" stroke="#e5bd78" stroke-width="2" opacity=".8"><path d="M80 450q12 8 20 14M134 460q12 8 20 14M190 454q12 8 20 14M247 461q12 8 20 14M304 454q12 8 20 14M360 460q12 8 20 14M412 450q12 8 20 14"/></g>
+  </g>
 </svg>
