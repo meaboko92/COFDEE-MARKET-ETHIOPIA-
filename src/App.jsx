@@ -14,6 +14,7 @@ import JobFinder from './JobFinder';
 import WorldProductFinder from './WorldProductFinder';
 import WorldCoffeeBuyers from './WorldCoffeeBuyers';
 import { getOriginImage } from './originImages';
+import CoffeeMarketPulse from './CoffeeMarketPulse';
 
 const productLabels = {
   green_beans: 'Green coffee beans',
@@ -393,6 +394,8 @@ export default function App() {
           <div className="art-caption">ORIGIN<br /><b>ETHIOPIA</b></div>
         </div>
       </section>
+
+      <CoffeeMarketPulse listings={listings} origins={origins} dbMessage={dbMessage} />
 
       <section className="market-strip">
         <div><strong>01</strong><span>Green coffee<br />& roasted coffee</span></div>

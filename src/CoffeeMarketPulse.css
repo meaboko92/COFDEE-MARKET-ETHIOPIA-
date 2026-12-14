@@ -1,0 +1,23 @@
+.coffee-market-pulse{padding:42px clamp(18px,5vw,72px);background:#f4f6f4;border-bottom:1px solid #e3e9e4}
+.coffee-pulse-inner{max-width:1280px;margin:0 auto}
+.coffee-pulse-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.coffee-pulse-kicker{margin:0 0 9px;color:#a77b22;font-size:10px;font-weight:800;letter-spacing:2px}
+.coffee-pulse-heading h2{margin:0;color:#102e49;font:700 clamp(25px,3vw,36px)/1.15 'Playfair Display',serif}
+.coffee-pulse-heading>div>p:last-child{max-width:680px;margin:9px 0 0;color:#607064;font-size:14px;line-height:1.6}
+.coffee-pulse-status{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #e2e7e1;border-radius:999px;background:#fff;color:#69776d;font-size:11px}
+.coffee-pulse-status i{width:7px;height:7px;border-radius:50%;background:#b6a47d}
+.coffee-pulse-status.is-connected i{background:#2c9259;box-shadow:0 0 0 3px #2c92591c}
+.coffee-pulse-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:25px 0 18px}
+.coffee-pulse-stats article{display:grid;gap:5px;padding:17px 19px;border:1px solid #e1e8e1;border-radius:13px;background:#fff}
+.coffee-pulse-stats strong{color:#123b2b;font:700 29px 'Playfair Display',serif}
+.coffee-pulse-stats span{color:#66756a;font-size:12px}
+.coffee-pulse-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.coffee-pulse-action{display:grid;gap:7px;min-width:0;padding:17px;border:1px solid #dfe7df;border-radius:13px;background:#fff;color:#173b2b;text-decoration:none;transition:transform .16s,border-color .16s}
+.coffee-pulse-action:hover{transform:translateY(-2px);border-color:#c49a45}
+.coffee-pulse-action>span{font-size:22px}.coffee-pulse-action b{font-size:15px}
+.coffee-pulse-action small{color:#718075;font-size:11px;line-height:1.5}
+.coffee-pulse-action em{margin-top:5px;color:#a77b22;font-size:11px;font-style:normal;font-weight:800}
+.coffee-pulse-action.action-primary{background:#102e49;border-color:#102e49;color:#fff}
+.coffee-pulse-action.action-primary small{color:#d6e0e9}.coffee-pulse-action.action-primary em{color:#f0ca79}
+.coffee-pulse-note{margin:14px 0 0;color:#879187;font-size:10px;line-height:1.5}
+@media(max-width:700px){.coffee-pulse-stats,.coffee-pulse-actions{grid-template-columns:1fr}.coffee-market-pulse{padding:32px 17px}.coffee-pulse-stats{margin:18px 0 12px}.coffee-pulse-stats article{padding:13px 15px}.coffee-pulse-heading h2{max-width:560px}}
