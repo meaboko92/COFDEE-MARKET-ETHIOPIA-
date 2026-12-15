@@ -14,6 +14,7 @@ import JobFinder from './JobFinder';
 import WorldProductFinder from './WorldProductFinder';
 import WorldCoffeeBuyers from './WorldCoffeeBuyers';
 import { getOriginImage } from './originImages';
+import GujiCulturalPromo from './GujiCulturalPromo';
 
 const productLabels = {
   green_beans: 'Green coffee beans',
@@ -415,6 +416,8 @@ export default function App() {
           <p className="about-note">Region names describe broad sourcing coverage. Availability, origin, grade, process, quantity and export readiness are confirmed for each individual coffee listing.</p>
         </div>
       </section>
+
+      <GujiCulturalPromo />
 
       <section className="featured-coffee section-wrap" id="featured-coffee">
         <div className="section-head">
