@@ -26,8 +26,6 @@ const productLabels = {
   specialty_lots: 'Specialty coffee lots',
   organic_coffee: 'Organic coffee',
   coffee_samples: 'Coffee samples',
-  coffee_equipment: 'Coffee equipment',
-  coffee_accessories: 'Coffee accessories',
 };
 
 const money = (price, currency) => {
@@ -483,7 +481,7 @@ export default function App() {
           <details className="market-filter-details">
             <summary><span>Categories & filters</span><span className="market-filter-count">{[productType !== 'all', processFilter !== 'all', market !== 'all', origin !== 'all'].filter(Boolean).length} filters active</span></summary>
             <div className="filters">
-              <select aria-label="Product category" value={productType} onChange={(event) => setProductType(event.target.value)}><option value="all">All product categories</option><option value="green_beans">Green coffee beans</option><option value="washed_green_beans">Washed green coffee</option><option value="natural_green_beans">Natural green coffee</option><option value="new_crop">New-crop coffee</option><option value="roasted_beans">Roasted coffee beans</option><option value="ground_coffee">Ground coffee</option><option value="specialty_lots">Specialty coffee lots</option><option value="organic_coffee">Organic coffee</option><option value="coffee_samples">Coffee samples</option><option value="coffee_equipment">Coffee equipment</option><option value="coffee_accessories">Coffee accessories</option></select>
+              <select aria-label="Product category" value={productType} onChange={(event) => setProductType(event.target.value)}><option value="all">All product categories</option><option value="green_beans">Green coffee beans</option><option value="washed_green_beans">Washed green coffee</option><option value="natural_green_beans">Natural green coffee</option><option value="new_crop">New-crop coffee</option><option value="roasted_beans">Roasted coffee beans</option><option value="ground_coffee">Ground coffee</option><option value="specialty_lots">Specialty coffee lots</option><option value="organic_coffee">Organic coffee</option><option value="coffee_samples">Coffee samples</option></select>
               <select aria-label="Processing method" value={processFilter} onChange={(event) => setProcessFilter(event.target.value)}><option value="all">All processing methods</option><option value="washed">Washed</option><option value="natural">Natural</option><option value="honey">Honey</option><option value="other">Other</option></select>
               <select aria-label="Market" value={market} onChange={(event) => setMarket(event.target.value)}><option value="all">All markets</option><option value="domestic">Domestic</option><option value="export">International export</option></select>
               <select aria-label="Coffee origin" value={origin} onChange={(event) => setOrigin(event.target.value)}><option value="all">All origins</option>{origins.filter((item) => item.origin_level === 'origin').map((item) => <option value={item.id} key={item.id}>{[origins.find((parent) => parent.id === item.parent_id)?.name, item.name].filter(Boolean).join(' / ')}</option>)}</select>
