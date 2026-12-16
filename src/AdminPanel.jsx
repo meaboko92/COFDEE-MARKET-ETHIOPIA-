@@ -251,6 +251,34 @@ export default function AdminPanel() {
     await loadDashboard();
   }
 
+  async function saveListingInventory(event, listing) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const totalKg = Number(form.get('quantity_kg'));
+    const thresholdKg = Number(form.get('low_stock_threshold_kg'));
+    const priceValue = String(form.get('price') ?? '').trim();
+    const price = priceValue === '' ? null : Number(priceValue);
+    const reservedKg = Number(listing.reserved_quantity_kg || 0);
+    if (!Number.isFinite(totalKg) || totalKg < reservedKg || !Number.isFinite(thresholdKg) || thresholdKg < 0 ||
+        (price !== null && (!Number.isFinite(price) || price < 0))) {
+      setError('Check the inventory values. Total stock cannot be lower than already reserved stock, and price and alert threshold must be zero or higher.');
+      return;
+    }
+    setBusyId(listing.id); setError(''); setNotice('');
+    const { error: updateError } = await supabase.from('coffee_listings').update({
+      quantity_kg: totalKg,
+      available_quantity_kg: Math.max(0, totalKg - reservedKg),
+      low_stock_threshold_kg: thresholdKg,
+      price,
+      currency: String(form.get('currency') || listing.currency || 'ETB'),
+      updated_at: new Date().toISOString(),
+    }).eq('id', listing.id);
+    setBusyId('');
+    if (updateError) { setError(updateError.message); return; }
+    setNotice('Inventory, price and low-stock alert updated. Existing reserved quantities were preserved.');
+    await loadDashboard();
+  }
+
   async function changeStatus(table, id, status) {
     setBusyId(id); setError(''); setNotice('');
     const { error: updateError } = await supabase.from(table).update({ status }).eq('id', id);
@@ -471,7 +499,19 @@ export default function AdminPanel() {
       <div className="admin-block-head"><h3 id="admin-listings">Coffee listing moderation</h3><span>{pendingListings.length} to review</span></div>
       {listings.length ? listings.map((item) => <article className="admin-record" key={item.id}>
         <div className="admin-record-main">{item.photo_url && <img className="admin-coffee-photo" src={item.photo_url} alt={item.name + " product"} loading="lazy" />}<div><h4>{item.name}</h4><span className={'listing-status status-'+item.status}>{item.status.replace('_',' ')}</span></div><p>{item.origins?.name || 'Ethiopia'} · {item.product_type.replaceAll('_',' ')} · {item.market}</p><p>{item.process || 'Process not specified'} · {item.grade || 'Grade not specified'}</p><p>{item.quantity_kg ?? 'Quantity not specified'} kg · {item.price ?? 'Price on request'} {item.currency}</p><small>{new Date(item.created_at).toLocaleString()}</small></div>
-        <div className="admin-actions">{item.status !== 'approved' && <button className="button button-gold" disabled={busyId===item.id} onClick={() => changeStatus('coffee_listings',item.id,'approved')}>Approve listing</button>}{item.status !== 'rejected' && <button className="admin-danger" disabled={busyId===item.id} onClick={() => changeStatus('coffee_listings',item.id,'rejected')}>Reject</button>}{item.status === 'approved' && <button className="admin-secondary" disabled={busyId===item.id} onClick={() => changeStatus('coffee_listings',item.id,'sold_out')}>Mark sold out</button>}</div>
+        <div className="admin-actions">
+          <form className="admin-inventory-edit" onSubmit={(event) => saveListingInventory(event,item)}>
+            <label>Total stock (kg)<input name="quantity_kg" type="number" min={item.reserved_quantity_kg || 0} step="0.01" defaultValue={item.quantity_kg ?? 0} required /></label>
+            <label>Low-stock alert (kg)<input name="low_stock_threshold_kg" type="number" min="0" step="0.01" defaultValue={item.low_stock_threshold_kg ?? 0} required /></label>
+            <label>Price per kg<input name="price" type="number" min="0" step="0.01" defaultValue={item.price ?? ''} placeholder="On request" /></label>
+            <label>Currency<select name="currency" defaultValue={item.currency || 'ETB'}><option>ETB</option><option>USD</option><option>EUR</option></select></label>
+            <button className="admin-secondary" type="submit" disabled={busyId===item.id}>{busyId===item.id ? 'Saving…' : 'Save inventory & price'}</button>
+          </form>
+          {item.status !== 'approved' && <button className="button button-gold" disabled={busyId===item.id} onClick={() => changeStatus('coffee_listings',item.id,'approved')}>Approve listing</button>}
+          {item.status !== 'rejected' && <button className="admin-danger" disabled={busyId===item.id} onClick={() => changeStatus('coffee_listings',item.id,'rejected')}>Reject</button>}
+          {item.status === 'approved' && <button className="admin-secondary" disabled={busyId===item.id} onClick={() => changeStatus('coffee_listings',item.id,'sold_out')}>Mark sold out</button>}
+          {item.status === 'sold_out' && <button className="admin-secondary" disabled={busyId===item.id} onClick={() => changeStatus('coffee_listings',item.id,'approved')}>Reopen listing</button>}
+        </div>
       </article>) : <p className="admin-empty">No coffee listings submitted yet.</p>}
     </div>
     <div className="admin-block">
