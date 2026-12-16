@@ -29,17 +29,16 @@ export default function GujiCulturalPromo() {
         <h2 id="guji-promo-title">GUJI<br/>COFFEE</h2>
         <p>Discover coffee from the highlands of Guji, Ethiopia. Connect with suppliers and explore origin, processing and availability through the MEA BOKO marketplace.</p>
         <div className="guji-promo-tags"><span>Guji, Oromia</span><span>Green coffee</span><span>Domestic & export</span></div>
-        <div className="guji-pro      <div className="guji-promo-art">
+        <div className="guji-promo-actions"><a className="guji-promo-primary" href="#marketplace">Explore Guji listings ↗</a><a className="guji-promo-secondary" href="#customer-inquiry">Ask about sourcing</a></div>
+      </div>
+      <div className="guji-promo-art">
         <img
           className="guji-promo-photo"
           src="https://github.com/user-attachments/assets/c63a8988-a7ec-499a-8199-15d017a14ba3"
-          alt="MEA BOKO Guji Coffee fresh green beans promotion featuring traditional Guji-inspired white clothing with navy woven details"
+          alt="MEA BOKO Guji Coffee fresh green beans promotion featuring traditional white clothing with navy woven details"
           loading="lazy"
         />
         <span className="guji-promo-photo-label">Guji · Oromia · Ethiopia</span>
-      </div>
-older">
-        <div className="guji-promo-art-inner"><strong>GUJI</strong><span>COFFEE · OROMIA · ETHIOPIA</span><small>Origin-led coffee. Authentic regional identity.</small></div>
       </div>
       <p className="guji-promo-note">Featuring the approved Guji coffee promotional artwork. Regional clothing and cultural identity are represented as Guji-specific.</p>
     </section>
