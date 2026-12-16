@@ -18,8 +18,14 @@ import GujiCulturalPromo from './GujiCulturalPromo';
 
 const productLabels = {
   green_beans: 'Green coffee beans',
+  washed_green_beans: 'Washed green coffee',
+  natural_green_beans: 'Natural green coffee',
+  new_crop: 'New-crop coffee',
   roasted_beans: 'Roasted coffee beans',
   ground_coffee: 'Ground coffee',
+  specialty_lots: 'Specialty coffee lots',
+  organic_coffee: 'Organic coffee',
+  coffee_samples: 'Coffee samples',
 };
 
 const money = (price, currency) => {
@@ -41,6 +47,7 @@ export default function App() {
   const [origins, setOrigins] = useState([]);
   const [search, setSearch] = useState('');
   const [productType, setProductType] = useState('all');
+  const [processFilter, setProcessFilter] = useState('all');
   const [market, setMarket] = useState('all');
   const [origin, setOrigin] = useState('all');
   const [loading, setLoading] = useState(true);
@@ -110,11 +117,12 @@ export default function App() {
       const matchesSearch = !term || [item.name, item.description, item.tasting_notes, item.process, item.grade, originName]
         .some((value) => String(value || '').toLowerCase().includes(term));
       const matchesType = productType === 'all' || item.product_type === productType;
+      const matchesProcess = processFilter === 'all' || String(item.process || '').toLowerCase() === processFilter;
       const matchesMarket = market === 'all' || item.market === market || item.market === 'both';
       const matchesOrigin = origin === 'all' || item.origin_id === origin;
-      return matchesSearch && matchesType && matchesMarket && matchesOrigin;
+      return matchesSearch && matchesType && matchesProcess && matchesMarket && matchesOrigin;
     });
-  }, [listings, search, productType, market, origin]);
+  }, [listings, search, productType, processFilter, market, origin]);
 
   async function submitInquiry(event) {
     event.preventDefault();
@@ -471,12 +479,13 @@ export default function App() {
         <div className="market-search-controls">
           <label className="search-box"><span aria-hidden="true">⌕</span><input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search coffee, origin, process…" aria-label="Search coffee listings" /></label>
           <details className="market-filter-details">
-            <summary><span>Categories & filters</span><span className="market-filter-count">{[productType !== 'all', market !== 'all', origin !== 'all'].filter(Boolean).length} filters active</span></summary>
+            <summary><span>Categories & filters</span><span className="market-filter-count">{[productType !== 'all', processFilter !== 'all', market !== 'all', origin !== 'all'].filter(Boolean).length} filters active</span></summary>
             <div className="filters">
-              <select aria-label="Coffee type" value={productType} onChange={(event) => setProductType(event.target.value)}><option value="all">All coffee types</option><option value="green_beans">Green coffee beans</option><option value="roasted_beans">Roasted coffee</option><option value="ground_coffee">Ground coffee</option></select>
+              <select aria-label="Product category" value={productType} onChange={(event) => setProductType(event.target.value)}><option value="all">All product categories</option><option value="green_beans">Green coffee beans</option><option value="washed_green_beans">Washed green coffee</option><option value="natural_green_beans">Natural green coffee</option><option value="new_crop">New-crop coffee</option><option value="roasted_beans">Roasted coffee beans</option><option value="ground_coffee">Ground coffee</option><option value="specialty_lots">Specialty coffee lots</option><option value="organic_coffee">Organic coffee</option><option value="coffee_samples">Coffee samples</option></select>
+              <select aria-label="Processing method" value={processFilter} onChange={(event) => setProcessFilter(event.target.value)}><option value="all">All processing methods</option><option value="washed">Washed</option><option value="natural">Natural</option><option value="honey">Honey</option><option value="other">Other</option></select>
               <select aria-label="Market" value={market} onChange={(event) => setMarket(event.target.value)}><option value="all">All markets</option><option value="domestic">Domestic</option><option value="export">International export</option></select>
               <select aria-label="Coffee origin" value={origin} onChange={(event) => setOrigin(event.target.value)}><option value="all">All origins</option>{origins.filter((item) => item.origin_level === 'origin').map((item) => <option value={item.id} key={item.id}>{[origins.find((parent) => parent.id === item.parent_id)?.name, item.name].filter(Boolean).join(' / ')}</option>)}</select>
-              <button type="button" className="button button-dark" onClick={() => { setProductType('all'); setMarket('all'); setOrigin('all'); setSearch(''); }}>Clear all filters</button>
+              <button type="button" className="button button-dark" onClick={() => { setProductType('all'); setProcessFilter('all'); setMarket('all'); setOrigin('all'); setSearch(''); }}>Clear all filters</button>
             </div>
           </details>
         </div>
@@ -484,7 +493,7 @@ export default function App() {
         {loading ? <div className="empty-market">Loading coffee listings…</div> : filteredListings.length ? (
           <div className="product-grid">{filteredListings.map((item) => (
             <article className="product-card" key={item.id}>
-              <div className="product-visual">{item.photo_url ? <img className="product-photo" src={item.photo_url || getOriginImage(item.origins?.name)} alt={`${item.name} from ${item.origins?.name || "Ethiopia"} coffee origin`} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = getOriginImage(item.origins?.name); }} /> : <><img className="product-photo" src={getOriginImage(item.origins?.name)} alt={`${item.origins?.name || "Ethiopia"} coffee origin`} loading="lazy" /><span className="product-chip">{productLabels[item.product_type] || item.product_type}</span></>}<span className="product-origin">{item.origins?.name || 'Ethiopia'}</span></div>
+              <div className="product-visual"><img className="product-photo" src={item.photo_url || getOriginImage(item.origins?.name)} alt={`${item.name} from ${item.origins?.name || "Ethiopia"} coffee product`} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = getOriginImage(item.origins?.name); }} /><span className="product-chip">{productLabels[item.product_type] || item.product_type}</span><span className="product-origin">{item.origins?.name || 'Ethiopia'}</span></div>
               <div className="product-info"><div className="product-meta"><span>{item.origins?.region || 'Ethiopia'}</span><span>{item.market === 'both' ? 'Domestic + Export' : item.market}</span>{item.supplierVerified && <span className="verified-badge">✓ Business verified</span>}</div><h3>{item.name}</h3><p>{[item.process, item.grade].filter(Boolean).join(' · ') || 'Ethiopian coffee'}</p>{item.tasting_notes && <p className="tasting-notes">{item.tasting_notes}</p>}<div className="product-bottom"><div><strong>{money(item.price, item.currency)}</strong>{item.available_quantity_kg !== null && <small>{Number(item.available_quantity_kg).toLocaleString()} kg available</small>}</div><div className="product-actions"><button className="button button-dark" onClick={() => { setSelectedListing(item); setModalMode('inquiry'); setInquirySent(false); setOrderSent(false); setInquiryMessage(''); setError(''); }}>Inquire <span>↗</span></button><button className="button button-gold" onClick={() => { setSelectedListing(item); setModalMode('order'); setOrderSent(false); setInquirySent(false); setError(''); }}>Request order <span>↗</span></button></div></div></div>
             </article>
           ))}</div>
