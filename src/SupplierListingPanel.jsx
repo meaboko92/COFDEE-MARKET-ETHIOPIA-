@@ -141,7 +141,7 @@ export default function SupplierListingPanel({ origins = [] }) {
 
   return (
     <section className="supplier-listing-section section-wrap" id="add-coffee">
-      <div className="section-head"><div><p className="eyebrow">SUPPLIER PRODUCT UPLOAD</p><h2>List coffee products with real product photos</h2><p>Approved suppliers can list green, roasted and ground coffee, specialty lots, samples, equipment and accessories. Every submission is reviewed before publication.</p></div></div>
+      <div className="section-head"><div><p className="eyebrow">SUPPLIER PRODUCT UPLOAD</p><h2>List coffee products with real product photos</h2><p>Approved suppliers can list green, roasted and ground coffee, specialty lots, new-crop coffee and samples. Every submission is reviewed before publication.</p></div></div>
       {!isSupabaseConfigured ? <div className="notice">The MEA BOKO database is not configured.</div>
         : checking ? <p className="account-hint">Checking supplier access…</p>
         : !user ? <div className="notice">Sign in to your MEA BOKO account to submit a coffee product.</div>
@@ -162,8 +162,6 @@ export default function SupplierListingPanel({ origins = [] }) {
               <option value="specialty_lots">Specialty coffee lots</option>
               <option value="organic_coffee">Organic coffee</option>
               <option value="coffee_samples">Coffee samples</option>
-              <option value="coffee_equipment">Coffee equipment</option>
-              <option value="coffee_accessories">Coffee accessories</option>
             </select></label>
             <label>Processing method<select name="process" defaultValue=""><option value="">Select process</option><option>Washed</option><option>Natural</option><option>Honey</option><option>Other</option></select></label>
           </div>
