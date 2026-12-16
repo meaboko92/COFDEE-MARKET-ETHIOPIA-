@@ -137,8 +137,7 @@ export default function AdminPanel() {
     });
     setBusyId('');
     if (roleError) { setError(roleError.message); return; }
-    setNotice('Account role updated. The change is recorded in the administrator audit log.');
-    await loadDashboard();
+    setNotice('Account role updated. The change is recorded in the administrator audit log.');    await loadDashboard();
   }
 
   function downloadFinancialReport() {
@@ -278,7 +277,6 @@ export default function AdminPanel() {
     setNotice('Inventory, price and low-stock alert updated. Existing reserved quantities were preserved.');
     await loadDashboard();
   }
-
   async function changeStatus(table, id, status) {
     setBusyId(id); setError(''); setNotice('');
     const { error: updateError } = await supabase.from(table).update({ status }).eq('id', id);
@@ -288,7 +286,33 @@ export default function AdminPanel() {
     await loadDashboard();
   }
 
-  if (!isSupabaseConfigured || checking || !admin) return null;
+  if (!isSupabaseConfigured || !supabase) {
+    return (
+      <section className="admin-panel admin-access-state" role="status" aria-live="polite">
+        <h2>Administrator panel unavailable</h2>
+        <p>The Coffee app database connection is not configured. Please contact the app administrator to check the Coffee app environment settings.</p>
+      </section>
+    );
+  }
+
+  if (checking) {
+    return (
+      <section className="admin-panel admin-access-state" role="status" aria-live="polite">
+        <h2>Checking administrator access…</h2>
+        <p>Please wait while the Coffee app verifies your account.</p>
+      </section>
+    );
+  }
+
+  if (!admin) {
+    return (
+      <section className="admin-panel admin-access-state" role="status" aria-live="polite">
+        <h2>Administrator access required</h2>
+        <p>Sign in to the MEA BOKO Coffee app with an account that has the administrator role, then reload this section.</p>
+        <p>Access is managed separately from the MEA BOKO Super App account.</p>
+      </section>
+    );
+  }
 
   const pendingApplications = applications.filter((item) => !['approved', 'rejected'].includes(String(item.status || '').toLowerCase()));
   const pendingListings = listings.filter((item) => item.status === 'pending');
@@ -417,8 +441,7 @@ export default function AdminPanel() {
       <div className="admin-block-head"><h3>Trade payment records</h3><span>{paymentRecords.length} entries · {paymentRecords.filter((record) => record.status === 'pending').length} pending review</span></div>
       {paymentRecords.length ? paymentRecords.map((record) => {
         const order = orders.find((item) => item.id === record.order_id);
-        return <article className="admin-record" key={record.id}>
-          <div className="admin-record-main"><div><h4>{Number(record.amount).toLocaleString()} {record.currency}</h4><span className={'listing-status status-'+record.status}>{record.status}</span></div>
+        return <article className="admin-record" key={record.id}>          <div className="admin-record-main"><div><h4>{Number(record.amount).toLocaleString()} {record.currency}</h4><span className={'listing-status status-'+record.status}>{record.status}</span></div>
             <p>Order {record.order_id.slice(0,8).toUpperCase()} · {order ? Number(order.quantity_kg).toLocaleString()+' kg' : 'Order details unavailable'}</p>
             <p>{record.payment_stage.replaceAll('_',' ')} · {record.payment_method.replaceAll('_',' ')} · {record.payment_date || 'Date not supplied'}</p>
             {record.payment_reference && <p>Reference: {record.payment_reference}</p>}
@@ -557,8 +580,7 @@ export default function AdminPanel() {
             <p>Quality: {row.moisture_percent != null ? row.moisture_percent+'% moisture' : 'Moisture not recorded'} · Crop: {row.crop_year || '—'} · Lot: {row.lot_reference || '—'}</p>
             <p>Packaging: {row.bag_count ?? '—'} bags{row.bag_weight_kg ? ' × '+row.bag_weight_kg+' kg' : ''} · {row.packaging || 'Packaging not recorded'} · Documents: {docs.length}</p>
             <small>Updated {new Date(row.updated_at).toLocaleString()}</small>
-          </div>
-        </article>;
+          </div>        </article>;
       }) : <p className="admin-empty">No export shipment profiles have been recorded yet.</p>}
     </div>
     <div className="admin-block">
