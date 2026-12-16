@@ -141,7 +141,7 @@ export default function SupplierListingPanel({ origins = [] }) {
 
   return (
     <section className="supplier-listing-section section-wrap" id="add-coffee">
-      <div className="section-head"><div><p className="eyebrow">SUPPLIER PRODUCT UPLOAD</p><h2>Add coffee with a real product photo</h2><p>Approved suppliers can upload a coffee image and submit product details for review.</p></div></div>
+      <div className="section-head"><div><p className="eyebrow">SUPPLIER PRODUCT UPLOAD</p><h2>List coffee products with real product photos</h2><p>Approved suppliers can list green, roasted and ground coffee, specialty lots, samples, equipment and accessories. Every submission is reviewed before publication.</p></div></div>
       {!isSupabaseConfigured ? <div className="notice">The MEA BOKO database is not configured.</div>
         : checking ? <p className="account-hint">Checking supplier access…</p>
         : !user ? <div className="notice">Sign in to your MEA BOKO account to submit a coffee product.</div>
@@ -152,7 +152,19 @@ export default function SupplierListingPanel({ origins = [] }) {
             <label>Coffee origin<select name="origin_id" defaultValue=""><option value="">Select origin</option>{origins.filter((item) => item.origin_level === 'origin').map((item) => <option key={item.id} value={item.id}>{[origins.find((parent) => parent.id === item.parent_id)?.name, item.name, item.region || 'Ethiopia'].filter(Boolean).join(' — ')}</option>)}</select></label>
           </div>
           <div className="form-row">
-            <label>Product type<select name="product_type" defaultValue="green_beans"><option value="green_beans">Green coffee beans</option><option value="roasted_beans">Roasted coffee beans</option><option value="ground_coffee">Ground coffee</option></select></label>
+            <label>Product category<select name="product_type" defaultValue="green_beans">
+              <option value="green_beans">Green coffee beans</option>
+              <option value="washed_green_beans">Washed green coffee</option>
+              <option value="natural_green_beans">Natural green coffee</option>
+              <option value="new_crop">New-crop coffee</option>
+              <option value="roasted_beans">Roasted coffee beans</option>
+              <option value="ground_coffee">Ground coffee</option>
+              <option value="specialty_lots">Specialty coffee lots</option>
+              <option value="organic_coffee">Organic coffee</option>
+              <option value="coffee_samples">Coffee samples</option>
+              <option value="coffee_equipment">Coffee equipment</option>
+              <option value="coffee_accessories">Coffee accessories</option>
+            </select></label>
             <label>Processing method<select name="process" defaultValue=""><option value="">Select process</option><option>Washed</option><option>Natural</option><option>Honey</option><option>Other</option></select></label>
           </div>
           <div className="form-row">
