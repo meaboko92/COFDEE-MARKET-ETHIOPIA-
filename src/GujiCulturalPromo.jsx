@@ -15,13 +15,13 @@ export default function GujiCulturalPromo() {
         .guji-promo-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
         .guji-promo-actions a{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:7px;text-decoration:none;font-weight:800}
         .guji-promo-primary{background:#c49a42;color:#071438}.guji-promo-secondary{border:1px solid #ffffff75;color:#fff}
-        .guji-promo-art{align-self:center;justify-self:center;width:min(78%,390px);aspect-ratio:1;border:1px solid #e0bb6970;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle,#e0bb691a 0 34%,transparent 35%),radial-gradient(circle at 50% 50%,#ffffff0d,#07143800 68%);box-shadow:inset 0 0 55px #e0bb6915,0 0 70px #07143855}
+        .guji-promo-art{align-self:center;justify-self:center;width:min(90%,500px);aspect-ratio:3/2;border:1px solid #e0bb6970;border-radius:18px;overflow:hidden;position:relative;background:#071438;box-shadow:0 18px 50px #0005}.guji-promo-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:64% center}.guji-promo-photo-label{position:absolute;left:0;right:0;bottom:0;padding:15px 18px;background:linear-gradient(transparent,#071438e8);color:#fff;font:700 13px/1.4 Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase}
         .guji-promo-art-inner{padding:24px}
         .guji-promo-art strong{display:block;color:#e0bb69;font:700 clamp(26px,4vw,42px)/1 Georgia,serif;letter-spacing:3px}
         .guji-promo-art span{display:block;margin-top:13px;color:#fff;font-size:11px;letter-spacing:2px}
         .guji-promo-art small{display:block;margin-top:22px;color:#dce7e3;font-size:12px;line-height:1.6}
         .guji-promo-note{grid-column:1/-1;margin:0 24px 22px;padding:11px 15px;border-left:2px solid #c49a42;background:#07143880;color:#e6edf7;font-size:12px;line-height:1.5}
-        @media(max-width:760px){.guji-promo{grid-template-columns:1fr;min-height:0;border-radius:14px}.guji-promo-copy{padding:30px 24px 10px}.guji-promo-art{width:210px;margin:22px auto 26px}.guji-promo-note{margin:0 16px 16px}}
+        @media(max-width:760px){.guji-promo{grid-template-columns:1fr;min-height:0;border-radius:14px}.guji-promo-copy{padding:30px 24px 10px}.guji-promo-art{width:min(100% - 32px,460px);margin:22px auto 26px}.guji-promo-note{margin:0 16px 16px}}
         @media(prefers-reduced-motion:no-preference){.guji-promo-actions a{transition:transform .2s,filter .2s}.guji-promo-actions a:hover{transform:translateY(-2px);filter:brightness(1.08)}}
       `}</style>
       <div className="guji-promo-copy">
@@ -29,12 +29,19 @@ export default function GujiCulturalPromo() {
         <h2 id="guji-promo-title">GUJI<br/>COFFEE</h2>
         <p>Discover coffee from the highlands of Guji, Ethiopia. Connect with suppliers and explore origin, processing and availability through the MEA BOKO marketplace.</p>
         <div className="guji-promo-tags"><span>Guji, Oromia</span><span>Green coffee</span><span>Domestic & export</span></div>
-        <div className="guji-promo-actions"><a className="guji-promo-primary" href="#marketplace">Explore Guji listings ↗</a><a className="guji-promo-secondary" href="#customer-inquiry">Ask about sourcing</a></div>
+        <div className="guji-pro      <div className="guji-promo-art">
+        <img
+          className="guji-promo-photo"
+          src="https://github.com/user-attachments/assets/c63a8988-a7ec-499a-8199-15d017a14ba3"
+          alt="MEA BOKO Guji Coffee fresh green beans promotion featuring traditional Guji-inspired white clothing with navy woven details"
+          loading="lazy"
+        />
+        <span className="guji-promo-photo-label">Guji · Oromia · Ethiopia</span>
       </div>
-      <div className="guji-promo-art" role="img" aria-label="Guji coffee origin visual placeholder">
+older">
         <div className="guji-promo-art-inner"><strong>GUJI</strong><span>COFFEE · OROMIA · ETHIOPIA</span><small>Origin-led coffee. Authentic regional identity.</small></div>
       </div>
-      <p className="guji-promo-note">Cultural photography slot: add the approved Guji reference photo showing traditional white fabric with navy and black woven details. This design does not substitute another region’s clothing.</p>
+      <p className="guji-promo-note">Featuring the approved Guji coffee promotional artwork. Regional clothing and cultural identity are represented as Guji-specific.</p>
     </section>
   );
 }
