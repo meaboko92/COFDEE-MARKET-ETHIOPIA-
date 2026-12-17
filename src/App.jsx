@@ -15,6 +15,7 @@ import WorldProductFinder from './WorldProductFinder';
 import WorldCoffeeBuyers from './WorldCoffeeBuyers';
 import { getOriginImage } from './originImages';
 import GujiCulturalPromo from './GujiCulturalPromo';
+import SmartPhotoStudio from './SmartPhotoStudio';
 
 const productLabels = {
   green_beans: 'Green coffee beans',
@@ -536,6 +537,7 @@ export default function App() {
       <AccountPanel />
       <PaymentAvailability />
       <PaymentMethodsPanel />
+      <SmartPhotoStudio />
       <SupplierListingPanel origins={origins} />
       <ExecutiveDashboard />
       <div id="admin"><AdminPanel /></div>
