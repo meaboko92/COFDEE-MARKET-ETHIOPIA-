@@ -52,7 +52,7 @@ export default function AuthGate({ supabase, children, allowPublicPaths = [], ap
   const isPublic = allowPublicPaths.includes(path);
   if (isPublic) return children;
   if (!ready) return <div style={styles.backdrop}><div style={styles.card}>Checking your secure session…</div></div>;
-  if (session) return <>{children}</>;
+  if (session) return <><div style={{ position: "fixed", top: 10, right: 12, zIndex: 9999 }}><button type="button" onClick={() => supabase.auth.signOut()} style={{ padding: "8px 12px", borderRadius: 8, border: "1px solid #cbd5e1", background: "#fff", color: "#142d50", fontWeight: 650, cursor: "pointer" }}>Sign out</button></div>{children}</>;
 
   async function submit(event) {
     event.preventDefault();
