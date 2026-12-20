@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
+import AuthGate from './components/AuthGate.jsx';
 import AccountPanel from './AccountPanel';
 import PaymentMethodsPanel from './PaymentMethodsPanel';
 import PaymentAvailability from './PaymentAvailability';
@@ -534,13 +535,13 @@ export default function App() {
       </section>
 
       <JobFinder />
-      <AccountPanel />
-      <PaymentAvailability />
-      <PaymentMethodsPanel />
+      <AuthGate supabase={supabase} appName="MEA BOKO COFFEE ETHIOPIA"><><AccountPanel />
       <SmartPhotoStudio />
       <SupplierListingPanel origins={origins} />
       <ExecutiveDashboard />
-      <div id="admin"><AdminPanel /></div>
+      <div id="admin"><AdminPanel /></div></></AuthGate>
+      <PaymentAvailability />
+      <PaymentMethodsPanel />
 
       <section className="supplier-section" id="suppliers">
         <div className="supplier-copy"><p className="eyebrow">GROW WITH MEA BOKO</p><h2>Bring your coffee<br />to a wider market.</h2><p>Are you a farmer, producer, cooperative, supplier, broker, exporter, roaster or coffee business in any Ethiopian coffee-producing region? Apply to connect with domestic and international buyers.</p><div className="supplier-points"><span>✓ Domestic & export interest</span><span>✓ Green and roasted coffee</span><span>✓ Ethiopian coffee origins</span></div></div>
